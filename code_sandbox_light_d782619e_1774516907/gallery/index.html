@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Gallery – Sahyadri Squad. Real photos from our treks: forts, camps, valleys, and team moments across the Western Ghats.">
+  <meta property="og:title" content="Gallery – Sahyadri Squad">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1200&q=80">
+  <meta name="theme-color" content="#0F2437">
+  <title>Gallery – Sahyadri Squad</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/header.css">
+  <link rel="stylesheet" href="../css/footer.css">
+  <link rel="stylesheet" href="../css/gallery.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main id="main-content">
+    <!-- Page Hero -->
+    <div class="page-hero">
+      <div class="container">
+        <div class="page-hero__content">
+          <nav aria-label="Breadcrumb" class="breadcrumb" style="justify-content:center;margin-bottom:1.5rem;">
+            <a href="../index.html">Home</a>
+            <span class="breadcrumb__sep"><i class="fas fa-chevron-right"></i></span>
+            <span aria-current="page">Gallery</span>
+          </nav>
+          <h1>The Sahyadri Lens</h1>
+          <p>Real moments, real trails, real trekkers. Every photo tells a story from the Western Ghats.</p>
+        </div>
+      </div>
+    </div>
+
+    <section class="section gallery-page">
+      <div class="container">
+        <!-- Filter Tabs -->
+        <div class="gallery-tabs" role="tablist" aria-label="Gallery categories">
+          <button class="gallery-tab active" data-filter="all" role="tab" aria-selected="true">
+            <i class="fas fa-th" aria-hidden="true"></i> All Photos
+          </button>
+          <button class="gallery-tab" data-filter="Treks" role="tab" aria-selected="false">
+            <i class="fas fa-hiking" aria-hidden="true"></i> Treks
+          </button>
+          <button class="gallery-tab" data-filter="Forts" role="tab" aria-selected="false">
+            <i class="fas fa-fort-awesome" aria-hidden="true"></i> Forts
+          </button>
+          <button class="gallery-tab" data-filter="Camps" role="tab" aria-selected="false">
+            <i class="fas fa-campground" aria-hidden="true"></i> Camps
+          </button>
+          <button class="gallery-tab" data-filter="Team" role="tab" aria-selected="false">
+            <i class="fas fa-users" aria-hidden="true"></i> Our Team
+          </button>
+        </div>
+
+        <!-- Gallery Grid -->
+        <div class="gallery-grid" id="gallery-grid" aria-label="Photo gallery">
+
+          <!-- Photo 1 – Treks -->
+          <div class="gallery-item reveal" data-category="Treks">
+            <a href="#" 
+               data-lightbox="gallery"
+               data-src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1400&q=90&auto=format&fit=crop"
+               data-caption="Above the clouds — a trekker conquers a Sahyadri summit"
+               aria-label="View full photo: Above the clouds">
+              <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=75&auto=format&fit=crop"
+                   alt="Trekker standing on a mountain summit above the clouds" loading="lazy">
+              <div class="gallery-item__overlay">
+                <i class="fas fa-expand-alt" aria-hidden="true"></i>
+                <span>Above the Clouds</span>
+              </div>
+            </a>
+          </div>
+
+          <!-- Photo 2 – Forts -->
+          <div class="gallery-item gallery-item--tall reveal" data-category="Forts">
+            <a href="#"
+               data-lightbox="gallery"
+               data-src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=1400&q=90&auto=format&fit=crop"
+               data-caption="The battlements of Rajgad Fort in the golden hour"
+               aria-label="View full photo: Rajgad Fort golden hour">
+              <img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=600&q=75&auto=format&fit=crop"
+                   alt="Rajgad fort battlements illuminated by golden sunrise light" loading="lazy">
+              <div class="gallery-item__overlay">
+                <i class="fas fa-expand-alt" aria-hidden="true"></i>
+                <span>Rajgad Fort – Golden Hour</span>
+              </div>
+            </a>
+          </div>
+
+          <!-- Photo 3 – Camps -->
+          <div class="gallery-item reveal" data-category="Camps">
+            <a href="#"
+               data-lightbox="gallery"
+               data-src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=1400&q=90&auto=format&fit=crop"
+               data-caption="Campfire magic at Bhandardara – Fireflies Season"
+               aria-label="View full photo: Campfire at Bhandardara">
+              <img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=600&q=75&auto=format&fit=crop"
+                   alt="Campfire surrounded by trekkers in the forest at night" loading="lazy">
+              <div class="gallery-item__overlay">
+                <i class="fas fa-expand-alt" aria-hidden="true"></i>
+                <span>Bhandardara Campfire</span>
+              </div>
+            </a>
+          </div>
+
+          <!-- Photo 4 – Treks -->
+          <div class="gallery-item reveal" data-category="Treks">
+            <a href="#"
+               data-lightbox="gallery"
+               data-src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1400&q=90&auto=format&fit=crop"
+               data-caption="Sunrise clouds swirling below the summit – Harishchandragad"
+               aria-label="View full photo: Harishchandragad sunrise">
+              <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=600&q=75&auto=format&fit=crop"
+                   alt="Sea of clouds at sunrise seen from a high mountain summit" loading="lazy">
+              <div class="gallery-item__overlay">
+                <i class="fas fa-expand-alt" aria-hidden="true"></i>
+                <span>Harishchandragad Sunrise</span>
+              </div>
+            </a>
+          </div>
+
+          <!-- Photo 5 – Treks -->
+          <div class="gallery-item gallery-item--wide reveal" data-category="Treks">
+            <a href="#"
+               data-lightbox="gallery"
+               data-src="https://images.unsplash.com/photo-1551632811-561732d1e306?w=1400&q=90&auto=format&fit=crop"
+               data-caption="Summit selfie at Kalsubai – Maharashtra's highest peak at 1,646m"
+               aria-label="View full photo: Kalsubai summit">
+              <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?w=900&q=75&auto=format&fit=crop"
+                   alt="Group of trekkers celebrating at the Kalsubai summit marker" loading="lazy">
+              <div class="gallery-item__overlay">
+                <i class="fas fa-expand-alt" aria-hidden="true"></i>
+                <span>Kalsubai Summit – 1,646m</span>
+              </div>
+            </a>
+          </div>
+
+          <!-- Photo 6 – Treks -->
+          <div class="gallery-item reveal" data-category="Treks">
+            <a href="#"
+               data-lightbox="gallery"
+               data-src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1400&q=90&auto=format&fit=crop"
+               data-caption="Rocky ridgeline hike – Harishchandragad night trek route"
+               aria-label="View full photo: Rocky ridgeline">
+              <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&q=75&auto=format&fit=crop"
+                   alt="Narrow rocky mountain ridgeline trail with valley views on both sides" loading="lazy">
+              <div class="gallery-item__overlay">
+                <i class="fas fa-expand-alt" aria-hidden="true"></i>
+                <span>Ridgeline Walk</span>
+              </div>
+            </a>
+          </div>
+
+          <!-- Photo 7 – Treks -->
+          <div class="gallery-item gallery-item--tall reveal" data-category="Treks">
+            <a href="#"
+               data-lightbox="gallery"
+               data-src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1400&q=90&auto=format&fit=crop"
+               data-caption="Sandhan Valley – The Valley of Shadows. A canyon unlike any other."
+               aria-label="View full photo: Sandhan Valley canyon">
+              <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=600&q=75&auto=format&fit=crop"
+                   alt="Narrow canyon gorge in Sandhan Valley with towering walls" loading="lazy">
+              <div class="gallery-item__overlay">
+                <i class="fas fa-expand-alt" aria-hidden="true"></i>
+                <span>Sandhan Valley Canyon</span>
+              </div>
+            </a>
+          </div>
+
+          <!-- Photo 8 – Forts -->
+          <div class="gallery-item reveal" data-category="Forts">
+            <a href="#"
+               data-lightbox="gallery"
+               data-src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=1400&q=90&auto=format&fit=crop"
+               data-caption="Lohagad Fort path – winding stone steps through monsoon green"
+               aria-label="View full photo: Lohagad Fort path">
+              <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=600&q=75&auto=format&fit=crop"
+                   alt="Ancient stone path leading up to Lohagad fort surrounded by lush green hills" loading="lazy">
+              <div class="gallery-item__overlay">
+                <i class="fas fa-expand-alt" aria-hidden="true"></i>
+                <span>Lohagad – Stone Steps</span>
+              </div>
+            </a>
+          </div>
+
+          <!-- Photo 9 – Team -->
+          <div class="gallery-item reveal" data-category="Team">
+            <a href="#"
+               data-lightbox="gallery"
+               data-src="https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?w=1400&q=90&auto=format&fit=crop"
+               data-caption="The Sahyadri Squad team – ready for another epic trek!"
+               aria-label="View full photo: Sahyadri Squad team">
+              <img src="https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?w=600&q=75&auto=format&fit=crop"
+                   alt="Group of trekkers and guides smiling at a mountain base camp" loading="lazy">
+              <div class="gallery-item__overlay">
+                <i class="fas fa-expand-alt" aria-hidden="true"></i>
+                <span>The Squad, Ready to Trek!</span>
+              </div>
+            </a>
+          </div>
+
+          <!-- Photo 10 – Camps -->
+          <div class="gallery-item gallery-item--wide reveal" data-category="Camps">
+            <a href="#"
+               data-lightbox="gallery"
+               data-src="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?w=1400&q=90&auto=format&fit=crop"
+               data-caption="Starry night sky from the Sahyadri campsite – no light pollution here"
+               aria-label="View full photo: Starry night at campsite">
+              <img src="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?w=900&q=75&auto=format&fit=crop"
+                   alt="Tents at a campsite under a brilliant starry night sky" loading="lazy">
+              <div class="gallery-item__overlay">
+                <i class="fas fa-expand-alt" aria-hidden="true"></i>
+                <span>Stargazing Camp Night</span>
+              </div>
+            </a>
+          </div>
+
+          <!-- Photo 11 – Treks -->
+          <div class="gallery-item reveal" data-category="Treks">
+            <a href="#"
+               data-lightbox="gallery"
+               data-src="https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?w=1400&q=90&auto=format&fit=crop"
+               data-caption="Trekking through monsoon mist – every step a new world"
+               aria-label="View full photo: Monsoon mist trekking">
+              <img src="https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?w=600&q=75&auto=format&fit=crop"
+                   alt="Trekker walking through misty forest trail in monsoon season" loading="lazy">
+              <div class="gallery-item__overlay">
+                <i class="fas fa-expand-alt" aria-hidden="true"></i>
+                <span>Monsoon Mist Trails</span>
+              </div>
+            </a>
+          </div>
+
+          <!-- Photo 12 – Team -->
+          <div class="gallery-item reveal" data-category="Team">
+            <a href="#"
+               data-lightbox="gallery"
+               data-src="https://images.unsplash.com/photo-1539635278303-d4002c07eae3?w=1400&q=90&auto=format&fit=crop"
+               data-caption="Group trek on the Rajgad–Torna traverse – monsoon magic"
+               aria-label="View full photo: Group trek Rajgad-Torna">
+              <img src="https://images.unsplash.com/photo-1539635278303-d4002c07eae3?w=600&q=75&auto=format&fit=crop"
+                   alt="Large group of trekkers hiking on a green mountain trail" loading="lazy">
+              <div class="gallery-item__overlay">
+                <i class="fas fa-expand-alt" aria-hidden="true"></i>
+                <span>Group Trek – Rajgad Traverse</span>
+              </div>
+            </a>
+          </div>
+
+        </div>
+
+        <!-- Load More -->
+        <div style="text-align:center;margin-top:3rem;">
+          <button class="btn btn--outline btn--lg" id="load-more-gallery" aria-label="Load more gallery photos">
+            <i class="fas fa-images" aria-hidden="true"></i>
+            Load More Photos
+          </button>
+        </div>
+
+        <!-- Instagram CTA -->
+        <div class="instagram-cta reveal">
+          <div class="instagram-cta__inner">
+            <i class="fab fa-instagram instagram-cta__icon" aria-hidden="true"></i>
+            <div class="instagram-cta__text">
+              <h3>Follow us on Instagram</h3>
+              <p>Tag us @sahyadrisquad and your photo might appear here!</p>
+            </div>
+            <a href="https://instagram.com/sahyadrisquad" 
+               target="_blank" rel="noopener"
+               class="btn btn--primary">
+              <i class="fab fa-instagram" aria-hidden="true"></i>
+              @sahyadrisquad
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="cta-banner" style="background:linear-gradient(135deg,var(--navy) 0%,var(--slate) 100%);padding:5rem 0;">
+      <div class="container">
+        <div style="text-align:center;position:relative;z-index:1;">
+          <h2 style="color:white;font-size:clamp(1.6rem,3.5vw,2.5rem);margin-bottom:1rem;">Create Your Own Sahyadri Memories</h2>
+          <p style="color:rgba(255,255,255,0.7);max-width:500px;margin:0 auto 2rem;">Join hundreds of trekkers who've captured moments like these. Book your trek today.</p>
+          <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+            <a href="../tours/index.html" class="btn btn--primary btn--lg">
+              <i class="fas fa-compass"></i> Explore Tours
+            </a>
+            <a href="https://wa.me/919876543210?text=Hi%2C%20I%27d%20like%20to%20book%20a%20trek!" 
+               class="btn btn--lg" 
+               target="_blank" rel="noopener"
+               style="background:#25D366;color:white;border:none;">
+              <i class="fab fa-whatsapp"></i> Book on WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Image lightbox">
+    <button class="lightbox__close" aria-label="Close lightbox"><i class="fas fa-times"></i></button>
+    <button class="lightbox__prev" aria-label="Previous image"><i class="fas fa-chevron-left"></i></button>
+    <button class="lightbox__next" aria-label="Next image"><i class="fas fa-chevron-right"></i></button>
+    <div class="lightbox__content">
+      <img class="lightbox__img" src="" alt="">
+      <p class="lightbox__caption"></p>
+    </div>
+  </div>
+
+  <script src="../js/components.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    // Load more gallery placeholder – runs after sahyadri:ready so showToast exists
+    window.addEventListener('sahyadri:ready', function() {
+      var loadMoreBtn = document.getElementById('load-more-gallery');
+      if (loadMoreBtn) {
+        loadMoreBtn.addEventListener('click', function() {
+          this.innerHTML = '<i class="fas fa-check"></i> All Photos Loaded';
+          this.disabled = true;
+          if (window.showToast) window.showToast('All 12 photos loaded. More coming soon!', 'success');
+        });
+      }
+    });
+  </script>
+</body>
+</html>

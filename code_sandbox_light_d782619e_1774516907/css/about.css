@@ -1,0 +1,406 @@
+/* =========================================
+   SAHYADRI SQUAD - About Page CSS
+   ========================================= */
+
+/* ==================
+   ABOUT HERO
+   ================== */
+.about-hero {
+  position: relative;
+  min-height: 480px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.about-hero__bg {
+  position: absolute;
+  inset: 0;
+}
+
+.about-hero__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about-hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(15,36,55,0.4) 0%, rgba(15,36,55,0.85) 100%);
+}
+
+.about-hero__content {
+  position: relative;
+  z-index: 1;
+  padding: 4rem 0 3rem;
+}
+
+.about-hero__content h1 {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  margin-bottom: 1rem;
+}
+
+/* ==================
+   STATS STRIP
+   ================== */
+.stats-strip {
+  background: var(--white);
+  padding: 2.5rem 0;
+  border-bottom: 1px solid var(--gray-100);
+  box-shadow: var(--shadow-sm);
+}
+
+.stats-strip__grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1rem;
+}
+
+.stat-item {
+  text-align: center;
+  padding: 1rem;
+  border-right: 1px solid var(--gray-100);
+}
+
+.stat-item:last-child {
+  border-right: none;
+}
+
+.stat-item__number {
+  display: block;
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--navy);
+  font-family: var(--font-heading);
+  line-height: 1;
+  margin-bottom: 0.4rem;
+}
+
+.stat-item__label {
+  font-size: 0.8rem;
+  color: var(--text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 500;
+}
+
+/* ==================
+   BRAND STORY
+   ================== */
+.about-story__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+}
+
+.about-story__grid p {
+  color: var(--text-body);
+  line-height: 1.8;
+  margin-bottom: 1rem;
+}
+
+.story-img-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 1rem;
+}
+
+.story-img {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.story-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.story-img:hover img {
+  transform: scale(1.04);
+}
+
+.story-img--main {
+  grid-column: 1 / -1;
+  height: 260px;
+}
+
+.story-img--sm {
+  height: 160px;
+}
+
+/* ==================
+   MISSION & VALUES
+   ================== */
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.value-card {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: 2rem 1.5rem;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--gray-200);
+  transition: var(--transition);
+}
+
+.value-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+}
+
+.value-card__icon {
+  width: 56px;
+  height: 56px;
+  background: rgba(15, 36, 55, 0.08);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  color: var(--navy);
+  margin-bottom: 1.25rem;
+}
+
+.value-card__icon--orange { background: rgba(245, 124, 0, 0.1); color: var(--orange); }
+.value-card__icon--green { background: rgba(67, 160, 71, 0.1); color: #43a047; }
+.value-card__icon--blue { background: rgba(25, 118, 210, 0.1); color: #1976d2; }
+
+.value-card h3 {
+  font-size: 1rem;
+  color: var(--navy);
+  margin-bottom: 0.6rem;
+}
+
+.value-card p {
+  font-size: 0.88rem;
+  color: var(--text-light);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ==================
+   TEAM
+   ================== */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.team-card {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--gray-200);
+  transition: var(--transition);
+}
+
+.team-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+
+.team-card__image {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+  background: var(--gray-200);
+}
+
+.team-card__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 0.5s ease;
+}
+
+.team-card:hover .team-card__image img {
+  transform: scale(1.05);
+}
+
+.team-card__badge {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 0.75rem;
+  background: var(--navy);
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.25rem 0.6rem;
+  border-radius: 100px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.team-card__badge--orange { background: var(--orange); }
+
+.team-card__body {
+  padding: 1.5rem;
+}
+
+.team-card__body h3 {
+  font-size: 1.05rem;
+  color: var(--navy);
+  margin-bottom: 0.2rem;
+}
+
+.team-card__role {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--orange);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.75rem;
+}
+
+.team-card__bio {
+  font-size: 0.85rem;
+  color: var(--text-body);
+  line-height: 1.6;
+  margin-bottom: 0.75rem;
+}
+
+.team-card__treks {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+/* ==================
+   SAFETY SECTION
+   ================== */
+.safety-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: start;
+}
+
+.safety-grid .section-title {
+  color: var(--white);
+}
+
+.safety-grid p {
+  color: rgba(255,255,255,0.7);
+}
+
+.safety-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.safety-item {
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+}
+
+.safety-item__icon {
+  width: 48px;
+  height: 48px;
+  background: rgba(245,124,0,0.15);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  color: var(--orange);
+  flex-shrink: 0;
+}
+
+.safety-item h3 {
+  color: var(--white);
+  font-size: 0.95rem;
+  margin-bottom: 0.3rem;
+}
+
+.safety-item p {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.55);
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* ==================
+   ECO SECTION
+   ================== */
+.eco-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.eco-item {
+  text-align: center;
+  padding: 2rem 1.5rem;
+  background: var(--white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--gray-200);
+  transition: var(--transition);
+}
+
+.eco-item:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(67,160,71,0.3);
+}
+
+.eco-item > i {
+  font-size: 2rem;
+  color: #43a047;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.eco-item h3 {
+  font-size: 1rem;
+  color: var(--navy);
+  margin-bottom: 0.5rem;
+}
+
+.eco-item p {
+  font-size: 0.85rem;
+  color: var(--text-light);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ==================
+   RESPONSIVE
+   ================== */
+@media (max-width: 1100px) {
+  .values-grid { grid-template-columns: repeat(2, 1fr); }
+  .team-grid { grid-template-columns: repeat(2, 1fr); }
+  .eco-grid { grid-template-columns: repeat(2, 1fr); }
+  .stats-strip__grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .about-story__grid { grid-template-columns: 1fr; gap: 3rem; }
+  .safety-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .values-grid { grid-template-columns: 1fr; }
+  .team-grid { grid-template-columns: 1fr; }
+  .eco-grid { grid-template-columns: 1fr; }
+  .stats-strip__grid { grid-template-columns: repeat(2, 1fr); }
+  .stat-item { border-right: none; border-bottom: 1px solid var(--gray-100); }
+}
+
+@media (max-width: 480px) {
+  .stats-strip__grid { grid-template-columns: 1fr; }
+  .story-img-grid { grid-template-columns: 1fr; }
+  .story-img--main { height: 200px; }
+}

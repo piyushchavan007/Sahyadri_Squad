@@ -1,0 +1,252 @@
+/* =========================================
+   SAHYADRI SQUAD - Footer
+   ========================================= */
+
+.site-footer {
+  background: var(--navy);
+  color: rgba(255,255,255,0.75);
+  padding-top: 5rem;
+}
+
+.site-footer__grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr;
+  gap: 3rem;
+  padding-bottom: 3rem;
+}
+
+/* Brand Column */
+.footer-brand__logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+}
+
+.footer-brand__logo-mark {
+  width: 44px;
+  height: 44px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.footer-brand__logo-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-brand__name {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--white);
+}
+
+.footer-brand__tagline-sm {
+  font-size: 0.65rem;
+  color: var(--orange);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 500;
+}
+
+.footer-brand__desc {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 1.5rem;
+  max-width: 280px;
+}
+
+.footer-brand__socials {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.footer-social {
+  width: 38px;
+  height: 38px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.7);
+  font-size: 0.9rem;
+  transition: var(--transition);
+}
+
+.footer-social:hover {
+  background: var(--orange);
+  color: var(--white);
+  transform: translateY(-3px);
+}
+
+/* Link Columns */
+.footer-col__title {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--white);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 1.25rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.footer-link {
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.6);
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.footer-link i {
+  font-size: 0.7rem;
+  color: var(--orange);
+  opacity: 0;
+  transition: var(--transition);
+}
+
+.footer-link:hover {
+  color: var(--orange);
+  padding-left: 4px;
+}
+
+.footer-link:hover i {
+  opacity: 1;
+}
+
+/* Contact Info */
+.footer-contact-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.footer-contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.6);
+}
+
+.footer-contact-item i {
+  color: var(--orange);
+  font-size: 0.9rem;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.footer-contact-item a {
+  color: rgba(255,255,255,0.6);
+  transition: var(--transition);
+}
+
+.footer-contact-item a:hover {
+  color: var(--orange);
+}
+
+/* Newsletter */
+.footer-newsletter__desc {
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 1rem;
+  line-height: 1.6;
+}
+
+.footer-newsletter__form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.footer-newsletter__input {
+  padding: 0.75rem 1rem;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: var(--radius-sm);
+  background: rgba(255,255,255,0.07);
+  color: var(--white);
+  font-size: 0.88rem;
+  transition: var(--transition);
+}
+
+.footer-newsletter__input::placeholder {
+  color: rgba(255,255,255,0.35);
+}
+
+.footer-newsletter__input:focus {
+  outline: none;
+  border-color: var(--orange);
+  background: rgba(255,255,255,0.1);
+}
+
+/* Bottom Bar */
+.site-footer__bottom {
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding: 1.5rem 0;
+}
+
+.site-footer__bottom-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.site-footer__copyright {
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.45);
+}
+
+.site-footer__legal {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.site-footer__legal-link {
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.45);
+  transition: var(--transition);
+}
+
+.site-footer__legal-link:hover {
+  color: var(--orange);
+}
+
+/* ==================
+   RESPONSIVE
+   ================== */
+@media (max-width: 1024px) {
+  .site-footer__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-footer { padding-top: 3rem; }
+  .site-footer__grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .site-footer__bottom-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+  .site-footer__legal { justify-content: center; }
+}

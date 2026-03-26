@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore all Sahyadri Squad treks and adventure tours across the Western Ghats. Filter by difficulty, duration, price, region, and activity type.">
+  <meta property="og:title" content="All Treks & Tours – Sahyadri Squad">
+  <meta property="og:description" content="Browse 50+ treks across Maharashtra's Western Ghats. Forts, night treks, camping, and valley expeditions.">
+  <meta name="theme-color" content="#0F2437">
+  <title>All Treks & Tours – Sahyadri Squad</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/header.css">
+  <link rel="stylesheet" href="../css/footer.css">
+  <link rel="stylesheet" href="../css/tours.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main id="main-content">
+    <!-- Page Hero -->
+    <div class="page-hero">
+      <div class="container">
+        <div class="page-hero__content">
+          <nav aria-label="Breadcrumb" class="breadcrumb" style="justify-content:center;margin-bottom:1.5rem;">
+            <a href="../index.html">Home</a>
+            <span class="breadcrumb__sep" aria-hidden="true"><i class="fas fa-chevron-right"></i></span>
+            <span aria-current="page">All Tours</span>
+          </nav>
+          <h1>Explore All Treks & Tours</h1>
+          <p>From sunrise fort walks to monsoon canyon rappelling — find your perfect Sahyadri adventure.</p>
+        </div>
+      </div>
+    </div>
+
+    <section class="tours-listing section--sm">
+      <div class="container--wide">
+        <!-- Mobile Filter Toggle -->
+        <div class="filter-toggle-bar">
+          <button id="filter-toggle" class="btn btn--outline btn--sm" aria-expanded="false" aria-controls="filter-drawer">
+            <i class="fas fa-sliders-h" aria-hidden="true"></i>
+            Filters
+          </button>
+          <div class="sort-bar">
+            <label for="sort-tours" class="sort-label">Sort:</label>
+            <select id="sort-tours" class="sort-select" aria-label="Sort tours by">
+              <option value="popular">Most Popular</option>
+              <option value="price-asc">Price: Low → High</option>
+              <option value="price-desc">Price: High → Low</option>
+              <option value="newest">Newest First</option>
+            </select>
+          </div>
+          <p class="tours-count" id="tours-count">Loading treks…</p>
+        </div>
+
+        <div class="tours-listing__layout">
+          <!-- Sidebar Filters (Desktop) -->
+          <aside class="filter-sidebar" id="filter-drawer" aria-label="Tour filters">
+            <div class="filter-sidebar__header">
+              <h2>Filter Tours</h2>
+              <button id="filter-close" class="filter-sidebar__close" aria-label="Close filters">
+                <i class="fas fa-times"></i>
+              </button>
+            </div>
+
+            <form id="tour-filter-form" aria-label="Filter form">
+              <!-- Difficulty -->
+              <div class="filter-group">
+                <h3 class="filter-group__title">Difficulty Level</h3>
+                <div class="filter-options">
+                  <label class="filter-radio">
+                    <input type="radio" name="difficulty" value="all" checked>
+                    <span class="filter-radio__label">All Levels</span>
+                  </label>
+                  <label class="filter-radio">
+                    <input type="radio" name="difficulty" value="easy">
+                    <span class="filter-radio__label"><span class="badge badge--easy">Easy</span></span>
+                  </label>
+                  <label class="filter-radio">
+                    <input type="radio" name="difficulty" value="moderate">
+                    <span class="filter-radio__label"><span class="badge badge--moderate">Moderate</span></span>
+                  </label>
+                  <label class="filter-radio">
+                    <input type="radio" name="difficulty" value="hard">
+                    <span class="filter-radio__label"><span class="badge badge--hard">Challenging</span></span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Duration -->
+              <div class="filter-group">
+                <h3 class="filter-group__title">Duration</h3>
+                <div class="filter-options">
+                  <label class="filter-radio">
+                    <input type="radio" name="duration" value="all" checked>
+                    <span class="filter-radio__label">Any Duration</span>
+                  </label>
+                  <label class="filter-radio">
+                    <input type="radio" name="duration" value="1day">
+                    <span class="filter-radio__label">1 Day (Weekend)</span>
+                  </label>
+                  <label class="filter-radio">
+                    <input type="radio" name="duration" value="2day">
+                    <span class="filter-radio__label">2 Days / 1 Night</span>
+                  </label>
+                  <label class="filter-radio">
+                    <input type="radio" name="duration" value="3day">
+                    <span class="filter-radio__label">3+ Days</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Activity Type -->
+              <div class="filter-group">
+                <h3 class="filter-group__title">Activity Type</h3>
+                <select name="activity" class="form-control" aria-label="Filter by activity type">
+                  <option value="all">All Activities</option>
+                  <option value="Trekking">Trekking</option>
+                  <option value="Fort Trek">Fort Treks</option>
+                  <option value="Night Trek">Night Treks</option>
+                  <option value="Camping">Camping</option>
+                </select>
+              </div>
+
+              <!-- Region -->
+              <div class="filter-group">
+                <h3 class="filter-group__title">Starting Region</h3>
+                <select name="region" class="form-control" aria-label="Filter by region">
+                  <option value="all">All Regions</option>
+                  <option value="Pune">Pune</option>
+                  <option value="Mumbai">Mumbai</option>
+                  <option value="Nashik">Nashik / Ahmednagar</option>
+                  <option value="Satara">Satara / Kolhapur</option>
+                </select>
+              </div>
+
+              <!-- Reset -->
+              <button type="button" id="reset-filters" class="btn btn--outline btn--sm btn--full" style="margin-top:0.5rem;">
+                <i class="fas fa-undo" aria-hidden="true"></i>
+                Reset Filters
+              </button>
+            </form>
+
+            <!-- WhatsApp CTA in sidebar -->
+            <div class="filter-wa-cta">
+              <i class="fab fa-whatsapp"></i>
+              <div>
+                <strong>Need help choosing?</strong>
+                <p>Chat with our trek expert</p>
+                <a href="https://wa.me/919876543210?text=Hi%2C%20I%20need%20help%20choosing%20the%20right%20trek!"
+                   target="_blank" rel="noopener"
+                   class="btn btn--sm btn--full"
+                   style="background:#25D366;color:white;border:none;margin-top:0.5rem;">
+                  Chat Now
+                </a>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Tours Grid -->
+          <div class="tours-listing__main">
+            <!-- Loading state -->
+            <div id="tours-loading" style="text-align:center;padding:4rem 2rem;">
+              <i class="fas fa-circle-notch fa-spin" style="font-size:2.5rem;color:var(--orange);margin-bottom:1rem;"></i>
+              <p style="color:var(--text-light);">Loading treks…</p>
+            </div>
+
+            <div id="tours-grid" class="tours-grid-listing" style="display:none;"></div>
+
+            <!-- No results message -->
+            <div id="no-results" style="display:none;text-align:center;padding:4rem 2rem;">
+              <i class="fas fa-search" style="font-size:3rem;color:var(--gray-300);margin-bottom:1rem;display:block;"></i>
+              <h3 style="color:var(--navy);margin-bottom:0.5rem;">No tours match your filters</h3>
+              <p style="color:var(--text-light);">Try adjusting the filters or <button onclick="document.getElementById('reset-filters').click()" style="color:var(--orange);background:none;border:none;cursor:pointer;font-weight:600;font-family:inherit;">reset all filters</button></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="cta-banner" aria-label="Call to action">
+      <div class="container">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;position:relative;z-index:1;">
+          <div>
+            <h2 style="color:white;font-size:clamp(1.4rem,3vw,2rem);margin-bottom:0.5rem;">Can't find the right trek?</h2>
+            <p style="color:rgba(255,255,255,0.7);">Tell us what you're looking for — we'll create a custom itinerary just for you.</p>
+          </div>
+          <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+            <a href="https://wa.me/919876543210?text=Hi%2C%20I%27d%20like%20a%20custom%20trek%20plan!"
+               target="_blank" rel="noopener"
+               class="btn btn--lg"
+               style="background:#25D366;color:white;border:none;">
+              <i class="fab fa-whatsapp"></i> Custom Trek Plan
+            </a>
+            <a href="../contact/index.html" class="btn btn--outline-white btn--lg">
+              <i class="fas fa-envelope"></i> Contact Us
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Image lightbox">
+    <button class="lightbox__close" aria-label="Close lightbox"><i class="fas fa-times"></i></button>
+    <button class="lightbox__prev" aria-label="Previous image"><i class="fas fa-chevron-left"></i></button>
+    <button class="lightbox__next" aria-label="Next image"><i class="fas fa-chevron-right"></i></button>
+    <div class="lightbox__content">
+      <img class="lightbox__img" src="" alt="">
+      <p class="lightbox__caption"></p>
+    </div>
+  </div>
+
+  <script src="../js/components.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+  /* ─────────────────────────────────────────────
+     DYNAMIC TREK LOADER
+     Fetches treks from the Table API and renders
+     them as filterable cards. Runs after
+     sahyadri:ready so the filter form is already
+     wired up by main.js.
+     ───────────────────────────────────────────── */
+  (function() {
+    var allTreks     = [];
+    var displayTreks = [];
+    var loaded       = false;
+
+    var diffLabels = { easy: 'Easy', moderate: 'Moderate', hard: 'Challenging' };
+
+    function badgeClass(d) {
+      return { easy: 'badge--easy', moderate: 'badge--moderate', hard: 'badge--hard' }[d] || 'badge--moderate';
+    }
+
+    function buildCardHTML(trek) {
+      var img       = trek.image_url || 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=75&auto=format&fit=crop';
+      var diffLabel = diffLabels[trek.difficulty] || trek.difficulty || 'Moderate';
+      var diffCls   = badgeClass(trek.difficulty);
+      var badge2    = trek.badge_label ? '<span class="badge badge--featured">' + trek.badge_label + '</span>' : '';
+      var altLabel  = trek.altitude ? '<span class="tour-card__meta-item"><i class="fas fa-mountain"></i> ' + trek.altitude + '</span>' : '';
+      var maxGroup  = trek.max_group ? '<span class="tour-card__meta-item"><i class="fas fa-users"></i> Max ' + trek.max_group + '</span>' : '';
+      var nextDate  = trek.next_date ? '<div class="tour-card__next-date"><i class="fas fa-calendar-check" style="color:var(--orange);"></i> Next: <strong>' + trek.next_date + '</strong></div>' : '';
+      var price     = trek.price ? '₹' + Number(trek.price).toLocaleString('en-IN') + ' <span>/ person</span>' : 'Contact us';
+      var durLabel  = trek.duration_label || trek.duration || '1 Day';
+      // Link to static detail page if it exists, otherwise use contact page
+      var slugMap = {
+        'rajgad-fort-trek':           'rajgad-fort-trek.html',
+        'harishchandragad-night-trek': 'rajgad-fort-trek.html',
+        'kalsubai-peak-trek':          'rajgad-fort-trek.html',
+        'lohagad-visapur-trek':        'rajgad-fort-trek.html',
+        'sandhan-valley-trek':         'rajgad-fort-trek.html',
+        'fireflies-camping-bhandardara': 'rajgad-fort-trek.html',
+        'torna-fort-trek':             'rajgad-fort-trek.html',
+        'amk-triple-fort-trek':        'rajgad-fort-trek.html'
+      };
+      var detailHref = slugMap[trek.slug] || 'rajgad-fort-trek.html';
+
+      return '<div class="tour-card-wrapper">' +
+        '<article class="tour-card"' +
+          ' data-difficulty="' + (trek.difficulty || '') + '"' +
+          ' data-duration="'   + (trek.duration   || '') + '"' +
+          ' data-activity="'   + (trek.activity   || '') + '"' +
+          ' data-region="'     + (trek.region     || '') + '"' +
+          ' data-price="'      + (trek.price      || 0 ) + '"' +
+          ' data-rating="'     + (trek.rating     || 45) + '">' +
+          '<div class="tour-card__image">' +
+            '<img src="' + img + '" alt="' + (trek.title || '') + '" loading="lazy">' +
+            '<div class="tour-card__badges">' +
+              '<span class="badge ' + diffCls + '">' + diffLabel + '</span>' +
+              badge2 +
+            '</div>' +
+            '<button class="tour-card__wishlist" aria-label="Save to wishlist"><i class="fas fa-heart"></i></button>' +
+          '</div>' +
+          '<div class="tour-card__body">' +
+            '<div class="tour-card__location"><i class="fas fa-map-marker-alt"></i> ' + (trek.location || '') + '</div>' +
+            '<h3 class="tour-card__title">' + (trek.title || '') + '</h3>' +
+            '<div class="tour-card__meta">' +
+              '<span class="tour-card__meta-item"><i class="fas fa-clock"></i> ' + durLabel + '</span>' +
+              altLabel +
+              maxGroup +
+            '</div>' +
+            nextDate +
+          '</div>' +
+          '<div class="tour-card__footer">' +
+            '<div class="tour-card__price">' +
+              '<span class="tour-card__price-label">From</span>' +
+              '<span class="tour-card__price-amount">' + price + '</span>' +
+            '</div>' +
+            '<div class="tour-card__actions">' +
+              '<a href="' + detailHref + '" class="btn btn--outline btn--sm">Details</a>' +
+              '<a href="../contact/index.html#booking" class="btn btn--primary btn--sm">Book</a>' +
+            '</div>' +
+          '</div>' +
+        '</article>' +
+      '</div>';
+    }
+
+    function renderGrid(treks) {
+      var grid = document.getElementById('tours-grid');
+      if (!grid) return;
+      grid.innerHTML = treks.map(buildCardHTML).join('');
+
+      var noResults = document.getElementById('no-results');
+      var countEl   = document.getElementById('tours-count');
+
+      if (!treks.length) {
+        grid.style.display  = 'none';
+        if (noResults) noResults.style.display = 'block';
+      } else {
+        grid.style.display  = '';
+        if (noResults) noResults.style.display = 'none';
+      }
+      if (countEl) countEl.innerHTML = 'Showing <strong>' + treks.length + '</strong> trek' + (treks.length !== 1 ? 's' : '');
+
+      // Re-init wishlist buttons (newly rendered)
+      if (window._initWishlist) window._initWishlist();
+    }
+
+    function applyFiltersToLoaded() {
+      var form = document.getElementById('tour-filter-form');
+      if (!form || !allTreks.length) return;
+
+      var diffEl     = form.querySelector('[name="difficulty"]:checked');
+      var durEl      = form.querySelector('[name="duration"]:checked');
+      var activityEl = form.querySelector('[name="activity"]');
+      var regionEl   = form.querySelector('[name="region"]');
+
+      var difficulty = diffEl     ? diffEl.value     : 'all';
+      var duration   = durEl      ? durEl.value      : 'all';
+      var activity   = activityEl ? activityEl.value : 'all';
+      var region     = regionEl   ? regionEl.value   : 'all';
+
+      var filtered = allTreks.filter(function(t) {
+        return (difficulty === 'all' || t.difficulty === difficulty) &&
+               (duration   === 'all' || t.duration   === duration)   &&
+               (activity   === 'all' || t.activity   === activity)   &&
+               (region     === 'all' || t.region     === region);
+      });
+
+      // Apply sort
+      var sortSel = document.getElementById('sort-tours');
+      if (sortSel) {
+        var val = sortSel.value;
+        filtered = filtered.slice().sort(function(a, b) {
+          if (val === 'price-asc')  return (a.price || 0) - (b.price || 0);
+          if (val === 'price-desc') return (b.price || 0) - (a.price || 0);
+          if (val === 'newest')     return new Date(b.created_at || 0) - new Date(a.created_at || 0);
+          // popular: by rating desc
+          return (b.rating || 0) - (a.rating || 0);
+        });
+      }
+
+      displayTreks = filtered;
+      renderGrid(filtered);
+    }
+
+    async function loadTreks() {
+      try {
+        var res  = await fetch('tables/treks?limit=200');
+        var data = await res.json();
+        allTreks = (data.data || []).filter(function(t) { return t.active !== false; });
+
+        document.getElementById('tours-loading').style.display = 'none';
+        loaded = true;
+
+        // Check URL params and pre-set filter
+        var urlParams   = new URLSearchParams(window.location.search);
+        var actParam    = urlParams.get('activity');
+        var form        = document.getElementById('tour-filter-form');
+        if (actParam && form) {
+          var sel = form.querySelector('[name="activity"]');
+          if (sel) sel.value = actParam;
+        }
+
+        applyFiltersToLoaded();
+
+        // Wire filter form change → re-filter from loaded data
+        if (form) {
+          form.addEventListener('change', applyFiltersToLoaded);
+          var resetBtn = document.getElementById('reset-filters');
+          if (resetBtn) {
+            resetBtn.addEventListener('click', function() {
+              form.reset();
+              applyFiltersToLoaded();
+            });
+          }
+        }
+        var sortSel = document.getElementById('sort-tours');
+        if (sortSel) sortSel.addEventListener('change', applyFiltersToLoaded);
+
+      } catch(e) {
+        document.getElementById('tours-loading').innerHTML =
+          '<i class="fas fa-exclamation-triangle" style="font-size:2rem;color:var(--orange);margin-bottom:1rem;display:block;"></i>' +
+          '<p style="color:var(--text-light);">Could not load treks. Please refresh the page.</p>';
+      }
+    }
+
+    // Wait for components to inject, then load
+    window.addEventListener('sahyadri:ready', function() {
+      // Override the main.js initTourFilters (which works on static HTML cards)
+      // by providing our own filter logic after API data loads
+      loadTreks();
+    });
+
+    // Expose re-init for wishlist buttons
+    window._initWishlist = function() {
+      document.querySelectorAll('.tour-card__wishlist').forEach(function(btn) {
+        if (btn._wishlistBound) return;
+        btn._wishlistBound = true;
+        btn.addEventListener('click', function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          var saved = btn.classList.contains('saved');
+          var icon  = btn.querySelector('i');
+          if (saved) {
+            if (icon) icon.style.color = '';
+            btn.classList.remove('saved');
+            btn.setAttribute('aria-label', 'Save to wishlist');
+          } else {
+            if (icon) icon.style.color = '#e53935';
+            btn.classList.add('saved');
+            btn.setAttribute('aria-label', 'Remove from wishlist');
+            if (window.showToast) window.showToast('Added to wishlist!', 'success');
+          }
+        });
+      });
+    };
+
+  })();
+  </script>
+</body>
+</html>

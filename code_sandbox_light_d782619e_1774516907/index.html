@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sahyadri Squad – Expert-led trekking and adventure tours across the Western Ghats. Rajgad, Harishchandragad, Kalsubai, Sandhan Valley and more. Book Now.">
+  <meta name="keywords" content="Sahyadri treks, Western Ghats trekking, Pune treks, fort treks, night treks, camping Maharashtra">
+  <meta property="og:title" content="Sahyadri Squad – Conquer Every Peak, Chase Every Trail">
+  <meta property="og:description" content="Expert-led treks and adventure tours across the Sahyadris. Safety-first, small groups, unforgettable memories.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="images/og-image.jpg">
+  <meta name="theme-color" content="#0F2437">
+  <title>Sahyadri Squad – Conquer Every Peak, Chase Every Trail</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+  <!-- Header injected by components.js -->
+  <div id="site-header"></div>
+
+  <main id="main-content">
+    <!-- ============================
+         A) HERO SECTION
+         ============================ -->
+    <section class="hero" aria-label="Hero banner">
+      <div class="hero__inner container--wide">
+        <!-- Left: Text Content -->
+        <div class="hero__content animate-fade-up">
+          <div class="hero__label">
+            <i class="fas fa-mountain" aria-hidden="true"></i>
+            Western Ghats Adventure Co.
+          </div>
+          <h1 class="hero__headline">
+            Conquer Every Peak,<br>
+            <span class="hero__headline-accent">Chase Every Trail</span>
+          </h1>
+          <p class="hero__subtext">
+            Expert-led treks and adventure tours across the Sahyadris. Safety-first, small groups, unforgettable memories.
+          </p>
+          <!-- CTA Buttons -->
+          <div class="hero__actions">
+            <a href="tours/index.html" class="btn btn--primary btn--lg">
+              <i class="fas fa-compass" aria-hidden="true"></i>
+              Explore Tours
+            </a>
+            <a href="gallery/index.html" class="btn btn--outline-white btn--lg">
+              <i class="fas fa-images" aria-hidden="true"></i>
+              View Gallery
+            </a>
+          </div>
+          <!-- Quick Stats -->
+          <div class="hero__stats" aria-label="Key statistics">
+            <div class="hero__stat">
+              <strong><span data-count="50">50</span>+</strong>
+              <span>Treks</span>
+            </div>
+            <div class="hero__stat-divider" aria-hidden="true"></div>
+            <div class="hero__stat">
+              <strong><span data-count="2000">2,000</span>+</strong>
+              <span>Happy Trekkers</span>
+            </div>
+            <div class="hero__stat-divider" aria-hidden="true"></div>
+            <div class="hero__stat">
+              <strong>4.9<i class="fas fa-star" aria-hidden="true" style="font-size:0.7em;color:#F57C00;margin-left:2px;"></i></strong>
+              <span>Average Rating</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Hero Image -->
+        <div class="hero__image-wrap animate-fade" aria-hidden="true">
+          <div class="hero__image-card">
+            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=900&q=80&auto=format&fit=crop" 
+                 alt="Trekker standing on a mountain summit in the Western Ghats" 
+                 loading="eager"
+                 class="hero__image">
+            <!-- Floating badge -->
+            <div class="hero__badge hero__badge--1">
+              <i class="fas fa-shield-alt"></i>
+              <span>Safety Certified</span>
+            </div>
+            <div class="hero__badge hero__badge--2">
+              <div class="hero__badge-avatar" aria-hidden="true">
+                <i class="fas fa-user-circle"></i>
+                <i class="fas fa-user-circle"></i>
+                <i class="fas fa-user-circle"></i>
+              </div>
+              <div>
+                <strong>Upcoming Trek</strong>
+                <span>Aug 17 · 18 slots left</span>
+              </div>
+            </div>
+          </div>
+          <!-- Decorative blobs -->
+          <div class="hero__blob hero__blob--1" aria-hidden="true"></div>
+          <div class="hero__blob hero__blob--2" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <!-- Bottom wave -->
+      <div class="hero__wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0,40 C240,80 480,0 720,40 C960,80 1200,0 1440,40 L1440,80 L0,80 Z" fill="#F7F4EF"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ============================
+         B) SEARCH / BOOKING WIDGET
+         ============================ -->
+    <section class="search-widget" aria-label="Search tours">
+      <div class="container">
+        <div class="search-widget__card reveal">
+          <div class="search-widget__header">
+            <h2 class="search-widget__title">
+              <i class="fas fa-search" aria-hidden="true"></i>
+              Find Your Perfect Trek
+            </h2>
+            <p class="search-widget__sub">From weekend escapes to multi-day expeditions</p>
+          </div>
+          <form class="search-widget__form" id="tour-search-form" role="search" aria-label="Tour search form">
+            <div class="search-widget__fields">
+              <div class="search-field">
+                <label for="search-dest" class="search-field__label">
+                  <i class="fas fa-map-marker-alt" aria-hidden="true"></i> Destination
+                </label>
+                <input type="text" 
+                       id="search-dest" 
+                       name="destination" 
+                       class="search-field__input" 
+                       placeholder="e.g. Rajgad, Bhandardara..."
+                       aria-label="Enter destination">
+              </div>
+              <div class="search-field search-field--divider" aria-hidden="true"></div>
+              <div class="search-field">
+                <label for="search-activity" class="search-field__label">
+                  <i class="fas fa-hiking" aria-hidden="true"></i> Activity
+                </label>
+                <select id="search-activity" 
+                        name="activity" 
+                        class="search-field__input"
+                        aria-label="Select activity type">
+                  <option value="">All Activities</option>
+                  <option value="Trekking">Trekking</option>
+                  <option value="Fort Trek">Fort Trek</option>
+                  <option value="Night Trek">Night Trek</option>
+                  <option value="Camping">Camping</option>
+                </select>
+              </div>
+              <div class="search-field search-field--divider" aria-hidden="true"></div>
+              <div class="search-field">
+                <label for="search-when" class="search-field__label">
+                  <i class="fas fa-calendar-alt" aria-hidden="true"></i> When
+                </label>
+                <input type="date" 
+                       id="search-when" 
+                       name="when" 
+                       class="search-field__input"
+                       aria-label="Select travel date">
+              </div>
+              <button type="submit" class="btn btn--primary search-widget__btn">
+                <i class="fas fa-search" aria-hidden="true"></i>
+                <span>Search Treks</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================
+         C) TRUST FEATURE STRIP
+         ============================ -->
+    <section class="trust-strip section--sm" aria-labelledby="trust-title">
+      <div class="container">
+        <div class="trust-strip__grid">
+          <div class="trust-card reveal reveal-delay-1">
+            <div class="trust-card__icon" aria-hidden="true">
+              <i class="fas fa-user-shield"></i>
+            </div>
+            <div class="trust-card__body">
+              <h3 class="trust-card__title">Expert Trek Leaders</h3>
+              <p class="trust-card__desc">Certified guides with 5+ years of Sahyadri experience and wilderness training.</p>
+            </div>
+          </div>
+          <div class="trust-card reveal reveal-delay-2">
+            <div class="trust-card__icon trust-card__icon--red" aria-hidden="true">
+              <i class="fas fa-first-aid"></i>
+            </div>
+            <div class="trust-card__body">
+              <h3 class="trust-card__title">First Aid Ready</h3>
+              <p class="trust-card__desc">Medical kit and trained first-aider on every trek. Your safety is our priority.</p>
+            </div>
+          </div>
+          <div class="trust-card reveal reveal-delay-3">
+            <div class="trust-card__icon trust-card__icon--green" aria-hidden="true">
+              <i class="fas fa-tags"></i>
+            </div>
+            <div class="trust-card__body">
+              <h3 class="trust-card__title">Transparent Pricing</h3>
+              <p class="trust-card__desc">No hidden fees, no surprise charges. Everything is clearly listed upfront.</p>
+            </div>
+          </div>
+          <div class="trust-card reveal reveal-delay-4">
+            <div class="trust-card__icon trust-card__icon--yellow" aria-hidden="true">
+              <i class="fas fa-star"></i>
+            </div>
+            <div class="trust-card__body">
+              <h3 class="trust-card__title">5-Star Rated</h3>
+              <p class="trust-card__desc">Consistently rated 4.9/5 by trekkers across Google and TripAdvisor.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================
+         D) FEATURED TOURS
+         ============================ -->
+    <section class="section featured-tours" style="background:var(--offwhite);" aria-labelledby="featured-title">
+      <div class="container">
+        <div class="section-header section-header--center reveal">
+          <div class="section-label">
+            <i class="fas fa-fire" aria-hidden="true"></i> Popular Picks
+          </div>
+          <h2 class="section-title" id="featured-title">Featured Treks & Tours</h2>
+          <p class="section-subtitle">Curated adventures for every fitness level — from peaceful sunrise walks to rugged rappelling expeditions.</p>
+        </div>
+
+        <div class="tours-grid reveal">
+          <!-- Tour Card 1: Rajgad Fort -->
+          <div class="tour-card-wrapper">
+            <article class="tour-card" 
+                     data-difficulty="moderate" 
+                     data-duration="1day" 
+                     data-activity="Fort Trek"
+                     data-region="Pune"
+                     data-price="1499"
+                     data-rating="49">
+              <div class="tour-card__image">
+                <img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=600&q=75&auto=format&fit=crop" 
+                     alt="Rajgad Fort sunrise trek – ancient fort walls at golden hour" 
+                     loading="lazy">
+                <div class="tour-card__badges">
+                  <span class="badge badge--moderate">Moderate</span>
+                  <span class="badge badge--featured">Popular</span>
+                </div>
+                <button class="tour-card__wishlist" aria-label="Save to wishlist">
+                  <i class="fas fa-heart"></i>
+                </button>
+              </div>
+              <div class="tour-card__body">
+                <div class="tour-card__location">
+                  <i class="fas fa-map-marker-alt" aria-hidden="true"></i> Nasrapur, Pune
+                </div>
+                <h3 class="tour-card__title">Rajgad Fort Sunrise Trek</h3>
+                <div class="tour-card__meta">
+                  <span class="tour-card__meta-item"><i class="fas fa-clock"></i> 1 Day</span>
+                  <span class="tour-card__meta-item"><i class="fas fa-mountain"></i> 1395m</span>
+                  <span class="tour-card__meta-item"><i class="fas fa-users"></i> Max 15</span>
+                </div>
+                <div class="tour-card__next-date">
+                  <i class="fas fa-calendar-check" style="color:var(--orange);" aria-hidden="true"></i>
+                  Next: <strong>Aug 17, 2025</strong>
+                </div>
+              </div>
+              <div class="tour-card__footer">
+                <div class="tour-card__price">
+                  <span class="tour-card__price-label">From</span>
+                  <span class="tour-card__price-amount">₹1,499 <span>/ person</span></span>
+                </div>
+                <div class="tour-card__actions">
+                  <a href="tours/rajgad-fort-trek.html" class="btn btn--outline btn--sm">Details</a>
+                  <a href="contact/index.html#booking" class="btn btn--primary btn--sm">Book</a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Tour Card 2: Harishchandragad -->
+          <div class="tour-card-wrapper">
+            <article class="tour-card" 
+                     data-difficulty="hard" 
+                     data-duration="2day" 
+                     data-activity="Night Trek"
+                     data-region="Nashik"
+                     data-price="2999"
+                     data-rating="50">
+              <div class="tour-card__image">
+                <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&q=75&auto=format&fit=crop" 
+                     alt="Harishchandragad night trek – stars over mountain ridgeline" 
+                     loading="lazy">
+                <div class="tour-card__badges">
+                  <span class="badge badge--hard">Challenging</span>
+                  <span class="badge badge--night">Night Trek</span>
+                </div>
+                <button class="tour-card__wishlist" aria-label="Save to wishlist">
+                  <i class="fas fa-heart"></i>
+                </button>
+              </div>
+              <div class="tour-card__body">
+                <div class="tour-card__location">
+                  <i class="fas fa-map-marker-alt" aria-hidden="true"></i> Khireshwar, Nashik
+                </div>
+                <h3 class="tour-card__title">Harishchandragad Night Trek</h3>
+                <div class="tour-card__meta">
+                  <span class="tour-card__meta-item"><i class="fas fa-clock"></i> 2 Days</span>
+                  <span class="tour-card__meta-item"><i class="fas fa-mountain"></i> 1429m</span>
+                  <span class="tour-card__meta-item"><i class="fas fa-users"></i> Max 12</span>
+                </div>
+                <div class="tour-card__next-date">
+                  <i class="fas fa-calendar-check" style="color:var(--orange);" aria-hidden="true"></i>
+                  Next: <strong>Aug 22, 2025</strong>
+                </div>
+              </div>
+              <div class="tour-card__footer">
+                <div class="tour-card__price">
+                  <span class="tour-card__price-label">From</span>
+                  <span class="tour-card__price-amount">₹2,999 <span>/ person</span></span>
+                </div>
+                <div class="tour-card__actions">
+                  <a href="tours/index.html" class="btn btn--outline btn--sm">Details</a>
+                  <a href="contact/index.html#booking" class="btn btn--primary btn--sm">Book</a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Tour Card 3: Kalsubai -->
+          <div class="tour-card-wrapper">
+            <article class="tour-card" 
+                     data-difficulty="moderate" 
+                     data-duration="1day" 
+                     data-activity="Trekking"
+                     data-region="Nashik"
+                     data-price="1299"
+                     data-rating="48">
+              <div class="tour-card__image">
+                <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?w=600&q=75&auto=format&fit=crop" 
+                     alt="Kalsubai peak trek – highest summit in Maharashtra with sunrise view" 
+                     loading="lazy">
+                <div class="tour-card__badges">
+                  <span class="badge badge--moderate">Moderate</span>
+                  <span class="badge badge--new">Bestseller</span>
+                </div>
+                <button class="tour-card__wishlist" aria-label="Save to wishlist">
+                  <i class="fas fa-heart"></i>
+                </button>
+              </div>
+              <div class="tour-card__body">
+                <div class="tour-card__location">
+                  <i class="fas fa-map-marker-alt" aria-hidden="true"></i> Bari, Ahmednagar
+                </div>
+                <h3 class="tour-card__title">Kalsubai Peak Trek</h3>
+                <div class="tour-card__meta">
+                  <span class="tour-card__meta-item"><i class="fas fa-clock"></i> 1 Day</span>
+                  <span class="tour-card__meta-item"><i class="fas fa-mountain"></i> 1646m</span>
+                  <span class="tour-card__meta-item"><i class="fas fa-users"></i> Max 20</span>
+                </div>
+                <div class="tour-card__next-date">
+                  <i class="fas fa-calendar-check" style="color:var(--orange);" aria-hidden="true"></i>
+                  Next: <strong>Sep 7, 2025</strong>
+                </div>
+              </div>
+              <div class="tour-card__footer">
+                <div class="tour-card__price">
+                  <span class="tour-card__price-label">From</span>
+                  <span class="tour-card__price-amount">₹1,299 <span>/ person</span></span>
+                </div>
+                <div class="tour-card__actions">
+                  <a href="tours/index.html" class="btn btn--outline btn--sm">Details</a>
+                  <a href="contact/index.html#booking" class="btn btn--primary btn--sm">Book</a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Tour Card 4: Lohagad -->
+          <div class="tour-card-wrapper">
+            <article class="tour-card" 
+                     data-difficulty="easy" 
+                     data-duration="1day" 
+                     data-activity="Fort Trek"
+                     data-region="Pune"
+                     data-price="999"
+                     data-rating="47">
+              <div class="tour-card__image">
+                <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=600&q=75&auto=format&fit=crop" 
+                     alt="Lohagad Visapur fort trail – twin forts with valley views" 
+                     loading="lazy">
+                <div class="tour-card__badges">
+                  <span class="badge badge--easy">Easy</span>
+                </div>
+                <button class="tour-card__wishlist" aria-label="Save to wishlist">
+                  <i class="fas fa-heart"></i>
+                </button>
+              </div>
+              <div class="tour-card__body">
+                <div class="tour-card__location">
+                  <i class="fas fa-map-marker-alt" aria-hidden="true"></i> Malavli, Pune
+                </div>
+                <h3 class="tour-card__title">Lohagad–Visapur Fort Trail</h3>
+                <div class="tour-card__meta">
+                  <span class="tour-card__meta-item"><i class="fas fa-clock"></i> 1 Day</span>
+                  <span class="tour-card__meta-item"><i class="fas fa-mountain"></i> 1033m</span>
+                  <span class="tour-card__meta-item"><i class="fas fa-users"></i> Max 25</span>
+                </div>
+                <div class="tour-card__next-date">
+                  <i class="fas fa-calendar-check" style="color:var(--orange);" aria-hidden="true"></i>
+                  Next: <strong>Aug 24, 2025</strong>
+                </div>
+              </div>
+              <div class="tour-card__footer">
+                <div class="tour-card__price">
+                  <span class="tour-card__price-label">From</span>
+                  <span class="tour-card__price-amount">₹999 <span>/ person</span></span>
+                </div>
+                <div class="tour-card__actions">
+                  <a href="tours/index.html" class="btn btn--outline btn--sm">Details</a>
+                  <a href="contact/index.html#booking" class="btn btn--primary btn--sm">Book</a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Tour Card 5: Sandhan Valley -->
+          <div class="tour-card-wrapper">
+            <article class="tour-card" 
+                     data-difficulty="hard" 
+                     data-duration="2day" 
+                     data-activity="Trekking"
+                     data-region="Nashik"
+                     data-price="3499"
+                     data-rating="50">
+              <div class="tour-card__image">
+                <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=600&q=75&auto=format&fit=crop" 
+                     alt="Sandhan Valley rappelling trek through dramatic canyon gorge" 
+                     loading="lazy">
+                <div class="tour-card__badges">
+                  <span class="badge badge--hard">Challenging</span>
+                  <span class="badge badge--featured">Adventure</span>
+                </div>
+                <button class="tour-card__wishlist" aria-label="Save to wishlist">
+                  <i class="fas fa-heart"></i>
+                </button>
+              </div>
+              <div class="tour-card__body">
+                <div class="tour-card__location">
+                  <i class="fas fa-map-marker-alt" aria-hidden="true"></i> Samrad, Nashik
+                </div>
+                <h3 class="tour-card__title">Sandhan Valley Rappelling & Trek</h3>
+                <div class="tour-card__meta">
+                  <span class="tour-card__meta-item"><i class="fas fa-clock"></i> 2 Days</span>
+                  <span class="tour-card__meta-item"><i class="fas fa-mountain"></i> Canyon</span>
+                  <span class="tour-card__meta-item"><i class="fas fa-users"></i> Max 12</span>
+                </div>
+                <div class="tour-card__next-date">
+                  <i class="fas fa-calendar-check" style="color:var(--orange);" aria-hidden="true"></i>
+                  Next: <strong>Sep 12, 2025</strong>
+                </div>
+              </div>
+              <div class="tour-card__footer">
+                <div class="tour-card__price">
+                  <span class="tour-card__price-label">From</span>
+                  <span class="tour-card__price-amount">₹3,499 <span>/ person</span></span>
+                </div>
+                <div class="tour-card__actions">
+                  <a href="tours/index.html" class="btn btn--outline btn--sm">Details</a>
+                  <a href="contact/index.html#booking" class="btn btn--primary btn--sm">Book</a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Tour Card 6: Fireflies -->
+          <div class="tour-card-wrapper">
+            <article class="tour-card" 
+                     data-difficulty="easy" 
+                     data-duration="2day" 
+                     data-activity="Camping"
+                     data-region="Nashik"
+                     data-price="2499"
+                     data-rating="50">
+              <div class="tour-card__image">
+                <img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=600&q=75&auto=format&fit=crop" 
+                     alt="Fireflies camping at Bhandardara – magical glowing forest at night" 
+                     loading="lazy">
+                <div class="tour-card__badges">
+                  <span class="badge badge--camp">Camping</span>
+                  <span class="badge badge--easy">Easy</span>
+                </div>
+                <button class="tour-card__wishlist" aria-label="Save to wishlist">
+                  <i class="fas fa-heart"></i>
+                </button>
+              </div>
+              <div class="tour-card__body">
+                <div class="tour-card__location">
+                  <i class="fas fa-map-marker-alt" aria-hidden="true"></i> Bhandardara, Nashik
+                </div>
+                <h3 class="tour-card__title">Fireflies Camping (Bhandardara)</h3>
+                <div class="tour-card__meta">
+                  <span class="tour-card__meta-item"><i class="fas fa-clock"></i> 2 Days</span>
+                  <span class="tour-card__meta-item"><i class="fas fa-campground"></i> Campfire</span>
+                  <span class="tour-card__meta-item"><i class="fas fa-users"></i> Max 20</span>
+                </div>
+                <div class="tour-card__next-date">
+                  <i class="fas fa-calendar-check" style="color:var(--orange);" aria-hidden="true"></i>
+                  Next: <strong>Jun 6, 2025</strong> <span style="color:var(--orange);font-size:0.75rem;">(Seasonal)</span>
+                </div>
+              </div>
+              <div class="tour-card__footer">
+                <div class="tour-card__price">
+                  <span class="tour-card__price-label">From</span>
+                  <span class="tour-card__price-amount">₹2,499 <span>/ person</span></span>
+                </div>
+                <div class="tour-card__actions">
+                  <a href="tours/index.html" class="btn btn--outline btn--sm">Details</a>
+                  <a href="contact/index.html#booking" class="btn btn--primary btn--sm">Book</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- View All CTA -->
+        <div style="text-align:center;margin-top:3rem;" class="reveal">
+          <a href="tours/index.html" class="btn btn--primary btn--lg">
+            <i class="fas fa-compass" aria-hidden="true"></i>
+            View All 50+ Treks
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================
+         E) WHY SAHYADRI SQUAD
+         ============================ -->
+    <section class="section why-us" aria-labelledby="why-title">
+      <div class="container">
+        <div class="why-us__grid">
+          <!-- Left: Story -->
+          <div class="why-us__story reveal">
+            <div class="section-label">
+              <i class="fas fa-leaf" aria-hidden="true"></i> Our Story
+            </div>
+            <h2 class="section-title" id="why-title">Why Choose Sahyadri Squad?</h2>
+            <p>Born out of a shared passion for the Sahyadrian wilderness, we started in 2018 as a small group of local trekkers. Today, we're Maharashtra's most trusted trekking collective — taking hundreds of adventurers each month to the peaks, forts, and valleys that define this incredible landscape.</p>
+            <p>We believe adventure should be accessible, safe, and transformative. Our handpicked routes, expert guides, and meticulous planning ensure that whether it's your first trek or your fiftieth, every experience with us is extraordinary.</p>
+            <a href="about/index.html" class="btn btn--primary" style="margin-top:1rem;">
+              <i class="fas fa-arrow-right" aria-hidden="true"></i> Our Full Story
+            </a>
+          </div>
+          <!-- Right: Bullet Features -->
+          <div class="why-us__features reveal reveal-delay-2">
+            <div class="why-feature">
+              <div class="why-feature__icon" aria-hidden="true">
+                <i class="fas fa-users"></i>
+              </div>
+              <div>
+                <h3 class="why-feature__title">Small, Intimate Groups</h3>
+                <p class="why-feature__desc">Max 15–20 trekkers per batch. More personal attention, better experience.</p>
+              </div>
+            </div>
+            <div class="why-feature">
+              <div class="why-feature__icon" aria-hidden="true">
+                <i class="fas fa-map"></i>
+              </div>
+              <div>
+                <h3 class="why-feature__title">Deep Local Expertise</h3>
+                <p class="why-feature__desc">Our guides are born and raised near the Sahyadris. They know every trail, every shortcut, every story.</p>
+              </div>
+            </div>
+            <div class="why-feature">
+              <div class="why-feature__icon" aria-hidden="true">
+                <i class="fas fa-shield-alt"></i>
+              </div>
+              <div>
+                <h3 class="why-feature__title">Rigorous Safety SOPs</h3>
+                <p class="why-feature__desc">Pre-trek briefings, route reconnaissance, weather monitoring, and emergency protocols always in place.</p>
+              </div>
+            </div>
+            <div class="why-feature">
+              <div class="why-feature__icon" aria-hidden="true">
+                <i class="fas fa-leaf"></i>
+              </div>
+              <div>
+                <h3 class="why-feature__title">Eco-Friendly Practices</h3>
+                <p class="why-feature__desc">Leave No Trace ethos. We carry waste back, use biodegradable supplies, and support local communities.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================
+         F) GALLERY PREVIEW
+         ============================ -->
+    <section class="section gallery-preview" style="background:var(--navy);" aria-labelledby="gallery-title">
+      <div class="container">
+        <div class="section-header section-header--center reveal" style="--section-title-color:white;">
+          <div class="section-label" style="color:#FFB74D;">
+            <i class="fas fa-camera" aria-hidden="true"></i> Memories Made Here
+          </div>
+          <h2 class="section-title" id="gallery-title" style="color:white;">Glimpses of the Sahyadris</h2>
+          <p class="section-subtitle" style="color:rgba(255,255,255,0.65);">Real moments, real trekkers, real Sahyadris.</p>
+        </div>
+
+        <div class="gallery-masonry reveal">
+          <a href="gallery/index.html" data-lightbox="gallery-preview" 
+             data-src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=800&q=80&auto=format&fit=crop"
+             data-caption="Sunrise at Harishchandragad – golden clouds below the summit" 
+             class="gallery-thumb gallery-thumb--tall">
+            <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=800&q=80&auto=format&fit=crop" 
+                 alt="Sunrise above clouds at Harishchandragad" loading="lazy">
+            <div class="gallery-thumb__overlay"><i class="fas fa-expand-alt"></i></div>
+          </a>
+          <a href="gallery/index.html" data-lightbox="gallery-preview"
+             data-src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&q=75&auto=format&fit=crop"
+             data-caption="Rocky ridgeline walk at Rajgad Fort"
+             class="gallery-thumb">
+            <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&q=75&auto=format&fit=crop" 
+                 alt="Rocky ridgeline at Rajgad Fort" loading="lazy">
+            <div class="gallery-thumb__overlay"><i class="fas fa-expand-alt"></i></div>
+          </a>
+          <a href="gallery/index.html" data-lightbox="gallery-preview"
+             data-src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=600&q=75&auto=format&fit=crop"
+             data-caption="Campfire night at Bhandardara"
+             class="gallery-thumb">
+            <img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=600&q=75&auto=format&fit=crop" 
+                 alt="Campfire at Bhandardara" loading="lazy">
+            <div class="gallery-thumb__overlay"><i class="fas fa-expand-alt"></i></div>
+          </a>
+          <a href="gallery/index.html" data-lightbox="gallery-preview"
+             data-src="https://images.unsplash.com/photo-1551632811-561732d1e306?w=600&q=75&auto=format&fit=crop"
+             data-caption="Summit selfie at Kalsubai – Maharashtra's highest peak"
+             class="gallery-thumb gallery-thumb--wide">
+            <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?w=600&q=75&auto=format&fit=crop" 
+                 alt="Summit at Kalsubai peak" loading="lazy">
+            <div class="gallery-thumb__overlay"><i class="fas fa-expand-alt"></i></div>
+          </a>
+          <a href="gallery/index.html" data-lightbox="gallery-preview"
+             data-src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=600&q=75&auto=format&fit=crop"
+             data-caption="Sandhan Valley – the Valley of Shadows"
+             class="gallery-thumb gallery-thumb--tall">
+            <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=600&q=75&auto=format&fit=crop" 
+                 alt="Sandhan Valley gorge walls" loading="lazy">
+            <div class="gallery-thumb__overlay"><i class="fas fa-expand-alt"></i></div>
+          </a>
+          <a href="gallery/index.html" data-lightbox="gallery-preview"
+             data-src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80&auto=format&fit=crop"
+             data-caption="Above the clouds – a perfect trekking moment"
+             class="gallery-thumb">
+            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80&auto=format&fit=crop" 
+                 alt="Trekker above the clouds" loading="lazy">
+            <div class="gallery-thumb__overlay"><i class="fas fa-expand-alt"></i></div>
+          </a>
+        </div>
+
+        <div style="text-align:center;margin-top:2.5rem;" class="reveal">
+          <a href="gallery/index.html" class="btn btn--outline-white btn--lg">
+            <i class="fas fa-images" aria-hidden="true"></i>
+            View Full Gallery
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================
+         G) TESTIMONIALS
+         ============================ -->
+    <section class="section testimonials" aria-labelledby="reviews-title">
+      <div class="container">
+        <div class="section-header section-header--center reveal">
+          <div class="section-label">
+            <i class="fas fa-comments" aria-hidden="true"></i> Trekker Stories
+          </div>
+          <h2 class="section-title" id="reviews-title">What Our Trekkers Say</h2>
+          <p class="section-subtitle">Straight from the hearts (and tired legs) of our fellow adventurers.</p>
+        </div>
+
+        <div id="testimonials-carousel" class="carousel">
+          <div class="carousel-track-wrap" style="overflow:hidden;">
+            <div class="carousel-track" style="display:flex;gap:24px;transition:transform 0.5s cubic-bezier(0.4,0,0.2,1);">
+              <!-- Review 1 -->
+              <div class="carousel-slide review-card">
+                <div class="review-card__header">
+                  <div class="review-card__avatar" aria-hidden="true">
+                    <i class="fas fa-user-circle"></i>
+                  </div>
+                  <div>
+                    <strong class="review-card__name">Priya Sharma</strong>
+                    <span class="review-card__trek">Harishchandragad Night Trek</span>
+                  </div>
+                </div>
+                <div class="stars" aria-label="5 out of 5 stars">
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="review-card__text">"Absolutely breathtaking! The night sky from the summit was something I'll never forget. The guides were incredibly knowledgeable and made us feel safe the entire time. Already booked my next trek with Sahyadri Squad!"</p>
+                <span class="review-card__date">July 2025</span>
+              </div>
+
+              <!-- Review 2 -->
+              <div class="carousel-slide review-card">
+                <div class="review-card__header">
+                  <div class="review-card__avatar review-card__avatar--orange" aria-hidden="true">
+                    <i class="fas fa-user-circle"></i>
+                  </div>
+                  <div>
+                    <strong class="review-card__name">Rohan Patil</strong>
+                    <span class="review-card__trek">Kalsubai Peak Trek</span>
+                  </div>
+                </div>
+                <div class="stars" aria-label="5 out of 5 stars">
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="review-card__text">"First-time trekker here. I was nervous but the team made it so welcoming. Standing at Maharashtra's highest peak was surreal. The organization, timing, and safety were top-notch. Highly recommended!"</p>
+                <span class="review-card__date">June 2025</span>
+              </div>
+
+              <!-- Review 3 -->
+              <div class="carousel-slide review-card">
+                <div class="review-card__header">
+                  <div class="review-card__avatar review-card__avatar--green" aria-hidden="true">
+                    <i class="fas fa-user-circle"></i>
+                  </div>
+                  <div>
+                    <strong class="review-card__name">Sneha Kulkarni</strong>
+                    <span class="review-card__trek">Fireflies Camping</span>
+                  </div>
+                </div>
+                <div class="stars" aria-label="5 out of 5 stars">
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="review-card__text">"The fireflies camp at Bhandardara is a bucket-list experience. The whole forest glowing at night — no words! Sahyadri Squad handled everything perfectly. The food, the bonfire, the vibe — absolute perfection."</p>
+                <span class="review-card__date">June 2025</span>
+              </div>
+
+              <!-- Review 4 -->
+              <div class="carousel-slide review-card">
+                <div class="review-card__header">
+                  <div class="review-card__avatar review-card__avatar--purple" aria-hidden="true">
+                    <i class="fas fa-user-circle"></i>
+                  </div>
+                  <div>
+                    <strong class="review-card__name">Amit Deshmukh</strong>
+                    <span class="review-card__trek">Rajgad Fort Trek</span>
+                  </div>
+                </div>
+                <div class="stars" aria-label="4.5 out of 5 stars">
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                </div>
+                <p class="review-card__text">"Rajgad at sunrise — the fort walls glowing in golden light, misty valleys below — it's one of those rare moments you want to live in forever. Our guide Deepak was superb. Will be back for more!"</p>
+                <span class="review-card__date">May 2025</span>
+              </div>
+
+              <!-- Review 5 -->
+              <div class="carousel-slide review-card">
+                <div class="review-card__header">
+                  <div class="review-card__avatar review-card__avatar--teal" aria-hidden="true">
+                    <i class="fas fa-user-circle"></i>
+                  </div>
+                  <div>
+                    <strong class="review-card__name">Meera Joshi</strong>
+                    <span class="review-card__trek">Sandhan Valley Trek</span>
+                  </div>
+                </div>
+                <div class="stars" aria-label="5 out of 5 stars">
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="review-card__text">"Sandhan Valley was thrilling! The rappelling down those canyon walls was terrifying in the best way. The guides gave constant safety briefings and were always right there. Best adventure I've had in Maharashtra!"</p>
+                <span class="review-card__date">April 2025</span>
+              </div>
+
+              <!-- Review 6 -->
+              <div class="carousel-slide review-card">
+                <div class="review-card__header">
+                  <div class="review-card__avatar" aria-hidden="true">
+                    <i class="fas fa-user-circle"></i>
+                  </div>
+                  <div>
+                    <strong class="review-card__name">Kunal Sawant</strong>
+                    <span class="review-card__trek">Lohagad–Visapur Trail</span>
+                  </div>
+                </div>
+                <div class="stars" aria-label="5 out of 5 stars">
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="review-card__text">"Perfect for beginners! Took my partner on the Lohagad trail as her first ever trek. The team was so patient and encouraging. The twin fort views were incredible. She's already asking about the next one!"</p>
+                <span class="review-card__date">March 2025</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controls -->
+          <div class="carousel-controls">
+            <button class="carousel-btn carousel-btn--prev" aria-label="Previous review">
+              <i class="fas fa-chevron-left" aria-hidden="true"></i>
+            </button>
+            <div class="carousel-dots" aria-label="Review navigation">
+              <button class="carousel-dot active" aria-label="Go to review 1"></button>
+              <button class="carousel-dot" aria-label="Go to review 2"></button>
+              <button class="carousel-dot" aria-label="Go to review 3"></button>
+              <button class="carousel-dot" aria-label="Go to review 4"></button>
+            </div>
+            <button class="carousel-btn carousel-btn--next" aria-label="Next review">
+              <i class="fas fa-chevron-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Rating Summary -->
+        <div class="rating-summary reveal">
+          <div class="rating-summary__score">
+            <span class="rating-summary__number">4.9</span>
+            <div class="stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+            </div>
+            <span>Based on 340+ reviews</span>
+          </div>
+          <div class="rating-summary__platforms">
+            <div class="rating-platform"><i class="fab fa-google"></i> <strong>4.9</strong> on Google</div>
+            <div class="rating-platform"><i class="fab fa-tripadvisor"></i> <strong>4.8</strong> on TripAdvisor</div>
+            <div class="rating-platform"><i class="fab fa-facebook"></i> <strong>4.9</strong> on Facebook</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================
+         H) FAQ
+         ============================ -->
+    <section class="section faq-section" style="background:var(--offwhite);" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-header section-header--center reveal">
+          <div class="section-label">
+            <i class="fas fa-question-circle" aria-hidden="true"></i> FAQs
+          </div>
+          <h2 class="section-title" id="faq-title">Frequently Asked Questions</h2>
+          <p class="section-subtitle">Everything you need to know before your first (or next) trek.</p>
+        </div>
+
+        <div class="faq-grid reveal">
+          <div class="accordion" role="list">
+            <!-- Q1 -->
+            <div class="accordion-item" role="listitem">
+              <button class="accordion-trigger" aria-expanded="false">
+                What fitness level do I need for these treks?
+                <div class="icon" aria-hidden="true"><i class="fas fa-chevron-down"></i></div>
+              </button>
+              <div class="accordion-panel">
+                <div class="accordion-panel-inner">
+                  <p>We have treks for every fitness level — from gentle fort walks (Easy) to challenging overnight expeditions (Hard). Each trek listing clearly states the required fitness level. For first-timers, we recommend starting with Lohagad or Kalsubai. Our guides will adjust the pace to suit the group.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Q2 -->
+            <div class="accordion-item" role="listitem">
+              <button class="accordion-trigger" aria-expanded="false">
+                What should I carry on a trek?
+                <div class="icon" aria-hidden="true"><i class="fas fa-chevron-down"></i></div>
+              </button>
+              <div class="accordion-panel">
+                <div class="accordion-panel-inner">
+                  <p>Each trek page has a specific packing list. In general: sturdy trekking shoes (mandatory), 2L+ water, energy snacks, a light rain jacket, sunscreen, personal medication, and an ID. We provide a full pre-trek checklist after booking. Avoid flip-flops or sneakers on rocky terrain.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Q3 -->
+            <div class="accordion-item" role="listitem">
+              <button class="accordion-trigger" aria-expanded="false">
+                What is your cancellation and refund policy?
+                <div class="icon" aria-hidden="true"><i class="fas fa-chevron-down"></i></div>
+              </button>
+              <div class="accordion-panel">
+                <div class="accordion-panel-inner">
+                  <p>Cancellations 7+ days before the trek: Full refund (minus gateway charges). Cancellations 3–6 days before: 50% refund. Cancellations under 72 hours: No refund. If we cancel due to weather or safety concerns, you receive a full credit for a future trek or a complete refund. No questions asked.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Q4 -->
+            <div class="accordion-item" role="listitem">
+              <button class="accordion-trigger" aria-expanded="false">
+                How do you handle bad weather or monsoon treks?
+                <div class="icon" aria-hidden="true"><i class="fas fa-chevron-down"></i></div>
+              </button>
+              <div class="accordion-panel">
+                <div class="accordion-panel-inner">
+                  <p>We monitor weather forecasts 48–72 hours before every trek. Monsoon treks are a highlight in the Sahyadris — trails turn lush and waterfalls are spectacular. However, safety always comes first. We'll notify you via WhatsApp and email of any changes. Lightning, flooding, or extreme conditions will result in a postponement or cancellation.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Q5 -->
+            <div class="accordion-item" role="listitem">
+              <button class="accordion-trigger" aria-expanded="false">
+                What safety measures do you have in place?
+                <div class="icon" aria-hidden="true"><i class="fas fa-chevron-down"></i></div>
+              </button>
+              <div class="accordion-panel">
+                <div class="accordion-panel-inner">
+                  <p>Safety is our non-negotiable priority. Every trek has: (1) Pre-trek route reconnaissance, (2) Trained first-aider with a medical kit, (3) Emergency contact protocols and local rescue coordination, (4) Maximum group size limits for terrain management, (5) Mandatory pre-trek safety briefing for all participants, (6) Communication devices in no-network zones.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Q6 -->
+            <div class="accordion-item" role="listitem">
+              <button class="accordion-trigger" aria-expanded="false">
+                Where are the pickup/drop-off points?
+                <div class="icon" aria-hidden="true"><i class="fas fa-chevron-down"></i></div>
+              </button>
+              <div class="accordion-panel">
+                <div class="accordion-panel-inner">
+                  <p>We have standard pickup points in Pune (Shivajinagar, Swargate, Hinjewadi), Mumbai (Dadar, Thane, Panvel), and Nashik. After booking, you'll receive an exact meeting point with Google Maps pin and travel instructions. Private pickup arrangements can be made on request at an additional charge.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="text-align:center;margin-top:2.5rem;" class="reveal">
+          <p style="color:var(--text-light);margin-bottom:1rem;">Still have questions?</p>
+          <a href="contact/index.html" class="btn btn--primary">
+            <i class="fas fa-comment-dots" aria-hidden="true"></i>
+            Ask Us Anything
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================
+         I) FINAL CTA BANNER
+         ============================ -->
+    <section class="cta-banner" aria-label="Call to action">
+      <div class="container">
+        <div class="cta-banner__inner reveal">
+          <div class="cta-banner__text">
+            <div class="section-label" style="color:#FFB74D;">
+              <i class="fas fa-rocket" aria-hidden="true"></i> Start Your Journey
+            </div>
+            <h2 style="color:white;font-size:clamp(1.8rem,4vw,3rem);margin-bottom:1rem;">
+              Ready for Your Next Trek?
+            </h2>
+            <p style="color:rgba(255,255,255,0.75);font-size:1.05rem;max-width:520px;">
+              Spots fill up fast — especially on monsoon and winter treks. Reserve your slot today and join thousands of happy trekkers who've conquered the Sahyadris with us.
+            </p>
+          </div>
+          <div class="cta-banner__actions">
+            <a href="https://wa.me/919876543210?text=Hi%2C%20I%27d%20like%20to%20book%20a%20trek%20with%20Sahyadri%20Squad!" 
+               class="btn btn--lg"
+               target="_blank" rel="noopener"
+               style="background:#25D366;color:white;border:none;box-shadow:0 8px 24px rgba(37,211,102,0.3);">
+              <i class="fab fa-whatsapp" aria-hidden="true"></i>
+              Book on WhatsApp
+            </a>
+            <a href="tours/index.html" class="btn btn--outline-white btn--lg">
+              <i class="fas fa-compass" aria-hidden="true"></i>
+              Explore Upcoming Treks
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer injected by components.js -->
+  <div id="site-footer"></div>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Image lightbox">
+    <button class="lightbox__close" aria-label="Close lightbox"><i class="fas fa-times"></i></button>
+    <button class="lightbox__prev" aria-label="Previous image"><i class="fas fa-chevron-left"></i></button>
+    <button class="lightbox__next" aria-label="Next image"><i class="fas fa-chevron-right"></i></button>
+    <div class="lightbox__content">
+      <img class="lightbox__img" src="" alt="">
+      <p class="lightbox__caption"></p>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/components.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

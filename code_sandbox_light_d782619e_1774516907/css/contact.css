@@ -1,0 +1,374 @@
+/* =========================================
+   SAHYADRI SQUAD - Contact Page CSS
+   ========================================= */
+
+.contact-section {
+  background: var(--offwhite);
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+/* ==================
+   CONTACT INFO CARDS
+   ================== */
+.contact-info-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.contact-info-card {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--gray-200);
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  transition: var(--transition);
+}
+
+.contact-info-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.contact-info-card__icon {
+  width: 48px;
+  height: 48px;
+  background: rgba(15,36,55,0.08);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  color: var(--navy);
+  flex-shrink: 0;
+}
+
+.contact-info-card__icon--orange { background: rgba(245,124,0,0.1); color: var(--orange); }
+.contact-info-card__icon--green { background: rgba(37,211,102,0.1); color: #1ea84c; }
+.contact-info-card__icon--purple { background: rgba(123,31,162,0.1); color: #7b1fa2; }
+
+.contact-info-card__body h3 {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-light);
+  margin-bottom: 0.3rem;
+}
+
+.contact-info-card__body a {
+  display: block;
+  font-weight: 600;
+  color: var(--navy);
+  font-size: 0.9rem;
+  margin-bottom: 0.2rem;
+  transition: var(--transition);
+}
+
+.contact-info-card__body a:hover { color: var(--orange); }
+
+.contact-info-card__body p,
+.contact-info-card__body address {
+  font-size: 0.8rem;
+  color: var(--text-light);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* ==================
+   OFFICE HOURS
+   ================== */
+.office-hours {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--gray-200);
+  margin-bottom: 2rem;
+}
+
+.office-hours h3 {
+  font-size: 0.95rem;
+  color: var(--navy);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hours-table {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.hours-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px dashed var(--gray-100);
+}
+
+.hours-row:last-child { border-bottom: none; }
+
+.hours-row span { color: var(--text-body); }
+.hours-row strong { color: var(--navy); }
+
+/* ==================
+   SOCIAL LINKS
+   ================== */
+.contact-socials {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--gray-200);
+  margin-bottom: 2rem;
+}
+
+.contact-socials h3 {
+  font-size: 0.95rem;
+  color: var(--navy);
+  margin-bottom: 1rem;
+}
+
+.contact-social-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.contact-social {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-body);
+  transition: var(--transition);
+  border: 1px solid var(--gray-100);
+}
+
+.contact-social:hover {
+  color: var(--social-color, var(--orange));
+  border-color: var(--social-color, var(--orange));
+  background: rgba(from var(--social-color, #F57C00) r g b / 0.05);
+}
+
+.contact-social i {
+  font-size: 1.1rem;
+  color: var(--social-color, var(--orange));
+  width: 20px;
+  text-align: center;
+}
+
+/* ==================
+   MAP
+   ================== */
+.map-container {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--gray-200);
+}
+
+.map-placeholder {
+  background: var(--offwhite);
+  height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  border-radius: var(--radius-md);
+}
+
+.map-placeholder > i {
+  font-size: 2.5rem;
+  color: var(--orange);
+}
+
+.map-placeholder div {
+  text-align: center;
+}
+
+.map-placeholder strong {
+  display: block;
+  color: var(--navy);
+  font-size: 0.95rem;
+  margin-bottom: 0.2rem;
+}
+
+.map-placeholder span {
+  font-size: 0.82rem;
+  color: var(--text-light);
+}
+
+/* ==================
+   CONTACT FORM COLUMN
+   ================== */
+.wa-quick-action {
+  background: rgba(37,211,102,0.07);
+  border: 1px solid rgba(37,211,102,0.25);
+  border-radius: var(--radius-md);
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.wa-quick-action__inner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.wa-quick-action__icon {
+  font-size: 2rem;
+  color: #25D366;
+  flex-shrink: 0;
+}
+
+.wa-quick-action__text {
+  flex: 1;
+  min-width: 150px;
+}
+
+.wa-quick-action__text strong {
+  display: block;
+  color: var(--navy);
+  font-size: 0.95rem;
+  margin-bottom: 0.15rem;
+}
+
+.wa-quick-action__text p {
+  font-size: 0.82rem;
+  color: var(--text-light);
+  margin: 0;
+}
+
+/* Contact Form Card */
+.contact-form-card {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+}
+
+.contact-form-card__header {
+  background: var(--navy);
+  padding: 1.75rem 2rem;
+}
+
+.contact-form-card__header h2 {
+  color: var(--white);
+  font-size: 1.25rem;
+  margin-bottom: 0.4rem;
+}
+
+.contact-form-card__header p {
+  color: rgba(255,255,255,0.65);
+  font-size: 0.88rem;
+  margin: 0;
+}
+
+.contact-form {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.form-note {
+  font-size: 0.78rem;
+  color: var(--text-light);
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  margin: 0;
+}
+
+.form-note i { color: var(--orange); }
+
+/* ==================
+   QUICK FAQS
+   ================== */
+.quick-faqs {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--gray-200);
+}
+
+.quick-faqs h3 {
+  font-size: 0.95rem;
+  color: var(--navy);
+  margin-bottom: 1rem;
+}
+
+.quick-faq-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.quick-faq-link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.88rem;
+  color: var(--text-body);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--gray-100);
+  transition: var(--transition);
+}
+
+.quick-faq-link:hover {
+  color: var(--orange);
+  border-color: rgba(245,124,0,0.25);
+  background: rgba(245,124,0,0.04);
+  padding-left: 1rem;
+}
+
+.quick-faq-link i {
+  color: var(--orange);
+  font-size: 0.7rem;
+}
+
+/* ==================
+   RESPONSIVE
+   ================== */
+@media (max-width: 1024px) {
+  .contact-layout { grid-template-columns: 1fr; }
+  .contact-info-cards { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 640px) {
+  .contact-info-cards { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .wa-quick-action__inner { flex-direction: column; align-items: flex-start; }
+  .contact-form { padding: 1.5rem; }
+}

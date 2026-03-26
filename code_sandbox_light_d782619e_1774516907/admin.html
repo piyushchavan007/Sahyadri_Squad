@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trek Admin – Sahyadri Squad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --navy: #0F2437;
+      --orange: #F57C00;
+      --orange-dark: #E65100;
+      --offwhite: #F7F4EF;
+      --white: #fff;
+      --green: #1a7a3c;
+      --red: #c0392b;
+      --gray-100: #f8f9fa;
+      --gray-200: #e9ecef;
+      --gray-300: #dee2e6;
+      --gray-500: #adb5bd;
+      --gray-700: #495057;
+      --text-body: #3d5166;
+      --shadow: 0 4px 20px rgba(15,36,55,.12);
+      --radius: 12px;
+      --font: 'Inter', sans-serif;
+      --font-h: 'Poppins', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font); background: var(--offwhite); color: var(--text-body); min-height: 100vh; }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; font-family: var(--font); }
+    input, textarea, select { font-family: var(--font); }
+
+    /* ── LAYOUT ── */
+    .admin-shell { display: flex; min-height: 100vh; }
+
+    .sidebar {
+      width: 240px;
+      background: var(--navy);
+      color: #fff;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      z-index: 200;
+      overflow-y: auto;
+    }
+    .sidebar__logo {
+      padding: 1.5rem;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+    }
+    .sidebar__logo svg { flex-shrink: 0; }
+    .sidebar__logo-text { font-family: var(--font-h); font-size: .95rem; font-weight: 700; }
+    .sidebar__logo-sub { font-size: .7rem; opacity: .5; }
+    .sidebar__nav { padding: 1rem 0; flex: 1; }
+    .sidebar__nav-item {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      padding: .75rem 1.5rem;
+      font-size: .88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background .2s;
+      border-left: 3px solid transparent;
+    }
+    .sidebar__nav-item:hover { background: rgba(255,255,255,.07); }
+    .sidebar__nav-item.active { background: rgba(245,124,0,.15); border-left-color: var(--orange); color: #FFB74D; }
+    .sidebar__nav-item i { width: 18px; text-align: center; opacity: .7; }
+    .sidebar__nav-item.active i { opacity: 1; }
+
+    .main-content { margin-left: 240px; flex: 1; min-width: 0; }
+
+    .topbar {
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-200);
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .topbar__title { font-family: var(--font-h); font-size: 1.1rem; font-weight: 700; color: var(--navy); }
+    .topbar__actions { display: flex; gap: .75rem; align-items: center; }
+    .view-site-btn {
+      display: flex; align-items: center; gap: .4rem;
+      padding: .55rem 1rem;
+      background: var(--offwhite);
+      border: 1px solid var(--gray-300);
+      border-radius: 8px;
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--navy);
+      transition: all .2s;
+    }
+    .view-site-btn:hover { background: var(--navy); color: #fff; }
+
+    .page-area { padding: 2rem; }
+
+    /* ── STATS STRIP ── */
+    .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+    .stat-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .stat-card__icon {
+      width: 48px; height: 48px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .stat-card__icon--orange { background: rgba(245,124,0,.12); color: var(--orange); }
+    .stat-card__icon--navy { background: rgba(15,36,55,.1); color: var(--navy); }
+    .stat-card__icon--green { background: rgba(26,122,60,.12); color: var(--green); }
+    .stat-card__icon--red { background: rgba(192,57,43,.12); color: var(--red); }
+    .stat-card__num { font-family: var(--font-h); font-size: 1.6rem; font-weight: 700; color: var(--navy); }
+    .stat-card__label { font-size: .78rem; color: var(--gray-500); font-weight: 500; }
+
+    /* ── TOOLBAR ── */
+    .toolbar {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 1rem 1.5rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow);
+    }
+    .search-input {
+      flex: 1; min-width: 200px;
+      padding: .65rem 1rem .65rem 2.5rem;
+      border: 2px solid var(--gray-200);
+      border-radius: 8px;
+      font-size: .9rem;
+      position: relative;
+      transition: border-color .2s;
+    }
+    .search-input:focus { outline: none; border-color: var(--orange); }
+    .search-wrap { position: relative; flex: 1; min-width: 200px; }
+    .search-wrap i { position: absolute; left: .9rem; top: 50%; transform: translateY(-50%); color: var(--gray-500); font-size: .85rem; }
+    .filter-select {
+      padding: .65rem 2rem .65rem .9rem;
+      border: 2px solid var(--gray-200);
+      border-radius: 8px;
+      font-size: .85rem;
+      color: var(--text-body);
+      appearance: none;
+      background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%236b8299'/%3E%3C/svg%3E") no-repeat right .7rem center;
+      cursor: pointer;
+    }
+    .filter-select:focus { outline: none; border-color: var(--orange); }
+    .btn-add {
+      display: flex; align-items: center; gap: .5rem;
+      padding: .65rem 1.25rem;
+      background: var(--orange);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: .88rem;
+      transition: all .2s;
+      white-space: nowrap;
+    }
+    .btn-add:hover { background: var(--orange-dark); transform: translateY(-1px); }
+
+    /* ── TABLE ── */
+    .table-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: .87rem; }
+    thead { background: var(--navy); }
+    thead th {
+      padding: .9rem 1rem;
+      text-align: left;
+      font-family: var(--font-h);
+      font-size: .78rem;
+      font-weight: 600;
+      color: rgba(255,255,255,.75);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      white-space: nowrap;
+    }
+    tbody tr { border-bottom: 1px solid var(--gray-200); transition: background .15s; }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: var(--gray-100); }
+    tbody td { padding: .9rem 1rem; vertical-align: middle; }
+
+    .trek-thumb {
+      width: 56px; height: 40px;
+      object-fit: cover;
+      border-radius: 6px;
+      display: block;
+    }
+    .trek-title-cell { min-width: 180px; }
+    .trek-name { font-weight: 600; color: var(--navy); font-size: .9rem; line-height: 1.3; }
+    .trek-location { font-size: .76rem; color: var(--gray-500); margin-top: 2px; }
+
+    .badge {
+      display: inline-flex; align-items: center;
+      padding: .25rem .7rem;
+      border-radius: 100px;
+      font-size: .72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+    .badge--easy { background: #d4edda; color: #155724; }
+    .badge--moderate { background: #fff3cd; color: #856404; }
+    .badge--hard { background: #f8d7da; color: #721c24; }
+    .badge--active { background: rgba(26,122,60,.12); color: var(--green); }
+    .badge--inactive { background: var(--gray-200); color: var(--gray-700); }
+
+    .price-cell { font-weight: 700; color: var(--navy); white-space: nowrap; }
+
+    .action-btns { display: flex; gap: .5rem; }
+    .btn-icon {
+      width: 34px; height: 34px;
+      border-radius: 8px;
+      border: none;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .85rem;
+      transition: all .2s;
+    }
+    .btn-icon--edit { background: rgba(15,36,55,.07); color: var(--navy); }
+    .btn-icon--edit:hover { background: var(--navy); color: #fff; }
+    .btn-icon--del { background: rgba(192,57,43,.08); color: var(--red); }
+    .btn-icon--del:hover { background: var(--red); color: #fff; }
+    .btn-icon--toggle { background: rgba(245,124,0,.1); color: var(--orange); }
+    .btn-icon--toggle:hover { background: var(--orange); color: #fff; }
+
+    /* ── PAGINATION ── */
+    .pagination {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.5rem;
+      border-top: 1px solid var(--gray-200);
+      flex-wrap: wrap;
+      gap: .75rem;
+    }
+    .pagination__info { font-size: .82rem; color: var(--gray-500); }
+    .pagination__btns { display: flex; gap: .4rem; }
+    .pagination__btn {
+      width: 34px; height: 34px;
+      border: 1px solid var(--gray-200);
+      border-radius: 6px;
+      background: var(--white);
+      font-size: .82rem;
+      color: var(--text-body);
+      transition: all .2s;
+    }
+    .pagination__btn:hover, .pagination__btn.active { background: var(--orange); color: #fff; border-color: var(--orange); }
+
+    /* ── MODAL ── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5,15,25,.7);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: all .3s;
+    }
+    .modal-overlay.open { opacity: 1; visibility: visible; }
+
+    .modal {
+      background: var(--white);
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(5,15,25,.3);
+      width: 100%;
+      max-width: 780px;
+      max-height: 90vh;
+      overflow-y: auto;
+      transform: scale(.95) translateY(20px);
+      transition: transform .3s;
+    }
+    .modal-overlay.open .modal { transform: scale(1) translateY(0); }
+
+    .modal-header {
+      padding: 1.5rem 2rem;
+      border-bottom: 1px solid var(--gray-200);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      background: var(--white);
+      z-index: 10;
+      border-radius: 20px 20px 0 0;
+    }
+    .modal-title { font-family: var(--font-h); font-size: 1.1rem; color: var(--navy); font-weight: 700; }
+    .modal-close {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: var(--gray-100);
+      border: none;
+      color: var(--gray-700);
+      font-size: 1rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: all .2s;
+    }
+    .modal-close:hover { background: var(--red); color: #fff; }
+
+    .modal-body { padding: 2rem; }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+    .form-grid--3 { grid-template-columns: 1fr 1fr 1fr; }
+    .form-full { grid-column: 1 / -1; }
+
+    .form-group { display: flex; flex-direction: column; gap: .4rem; }
+    .form-label { font-size: .82rem; font-weight: 600; color: var(--navy); }
+    .form-label .req { color: var(--red); margin-left: 2px; }
+    .form-control {
+      padding: .75rem 1rem;
+      border: 2px solid var(--gray-200);
+      border-radius: 8px;
+      font-size: .9rem;
+      color: var(--navy);
+      background: var(--white);
+      transition: border-color .2s;
+      width: 100%;
+    }
+    .form-control:focus { outline: none; border-color: var(--orange); box-shadow: 0 0 0 3px rgba(245,124,0,.12); }
+    textarea.form-control { resize: vertical; min-height: 100px; }
+    select.form-control { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%236b8299'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right .8rem center; padding-right: 2rem; }
+    .form-hint { font-size: .74rem; color: var(--gray-500); }
+
+    .form-check { display: flex; align-items: center; gap: .5rem; }
+    .form-check input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--orange); cursor: pointer; }
+    .form-check label { font-size: .88rem; color: var(--text-body); cursor: pointer; }
+
+    .modal-footer {
+      padding: 1.25rem 2rem;
+      border-top: 1px solid var(--gray-200);
+      display: flex;
+      justify-content: flex-end;
+      gap: .75rem;
+    }
+    .btn-cancel {
+      padding: .7rem 1.5rem;
+      background: var(--gray-100);
+      border: 1px solid var(--gray-200);
+      border-radius: 8px;
+      font-size: .88rem;
+      font-weight: 600;
+      color: var(--text-body);
+      transition: all .2s;
+    }
+    .btn-cancel:hover { background: var(--gray-200); }
+    .btn-save {
+      padding: .7rem 1.75rem;
+      background: var(--orange);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: .88rem;
+      font-weight: 700;
+      transition: all .2s;
+      display: flex; align-items: center; gap: .5rem;
+    }
+    .btn-save:hover { background: var(--orange-dark); transform: translateY(-1px); }
+
+    /* ── TOAST ── */
+    .admin-toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: var(--green);
+      color: #fff;
+      padding: .9rem 1.5rem;
+      border-radius: 12px;
+      font-size: .88rem;
+      font-weight: 600;
+      display: flex; align-items: center; gap: .5rem;
+      box-shadow: 0 8px 24px rgba(0,0,0,.2);
+      z-index: 9999;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all .35s cubic-bezier(.4,0,.2,1);
+      pointer-events: none;
+    }
+    .admin-toast.show { transform: translateY(0); opacity: 1; }
+    .admin-toast.error { background: var(--red); }
+
+    /* ── CONFIRM DIALOG ── */
+    .confirm-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5,15,25,.6);
+      z-index: 2000;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; visibility: hidden;
+      transition: all .2s;
+    }
+    .confirm-overlay.open { opacity: 1; visibility: visible; }
+    .confirm-box {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 2rem;
+      max-width: 400px;
+      width: 100%;
+      box-shadow: 0 20px 60px rgba(0,0,0,.2);
+      text-align: center;
+    }
+    .confirm-box i { font-size: 2.5rem; color: var(--red); margin-bottom: 1rem; }
+    .confirm-box h3 { font-family: var(--font-h); color: var(--navy); margin-bottom: .5rem; }
+    .confirm-box p { font-size: .88rem; color: var(--text-body); margin-bottom: 1.5rem; }
+    .confirm-btns { display: flex; gap: .75rem; justify-content: center; }
+    .btn-confirm-cancel {
+      padding: .65rem 1.5rem;
+      background: var(--gray-100);
+      border: 1px solid var(--gray-200);
+      border-radius: 8px;
+      font-weight: 600; font-size: .88rem;
+    }
+    .btn-confirm-ok {
+      padding: .65rem 1.5rem;
+      background: var(--red);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700; font-size: .88rem;
+    }
+
+    /* ── EMPTY STATE ── */
+    .empty-state {
+      text-align: center;
+      padding: 4rem 2rem;
+    }
+    .empty-state i { font-size: 3rem; color: var(--gray-300); margin-bottom: 1rem; }
+    .empty-state h3 { color: var(--navy); margin-bottom: .5rem; }
+    .empty-state p { color: var(--gray-500); font-size: .88rem; }
+
+    /* ── LOADING SPINNER ── */
+    .spinner { display: none; text-align: center; padding: 3rem; }
+    .spinner.show { display: block; }
+    .spinner i { font-size: 2rem; color: var(--orange); animation: spin 1s linear infinite; }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .sidebar { width: 200px; }
+      .main-content { margin-left: 200px; }
+    }
+    @media (max-width: 640px) {
+      .sidebar { transform: translateX(-100%); transition: transform .3s; }
+      .sidebar.open { transform: translateX(0); }
+      .main-content { margin-left: 0; }
+      .topbar { padding: 1rem; }
+      .page-area { padding: 1rem; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-grid--3 { grid-template-columns: 1fr; }
+      .modal { border-radius: 12px; }
+      .modal-body { padding: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="admin-shell">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar__logo">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+        <path d="M4 22L10 10L14 16L18 8L24 22H4Z" fill="#F57C00"/>
+        <circle cx="22" cy="7" r="2" fill="#FFB74D"/>
+      </svg>
+      <div>
+        <div class="sidebar__logo-text">Sahyadri Squad</div>
+        <div class="sidebar__logo-sub">Admin Panel</div>
+      </div>
+    </div>
+    <nav class="sidebar__nav">
+      <div class="sidebar__nav-item active" data-section="treks">
+        <i class="fas fa-mountain"></i> Manage Treks
+      </div>
+      <div class="sidebar__nav-item" onclick="window.open('index.html','_blank')">
+        <i class="fas fa-globe"></i> View Website
+      </div>
+      <div class="sidebar__nav-item" onclick="window.open('tours/index.html','_blank')">
+        <i class="fas fa-list"></i> Tours Page
+      </div>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main-content">
+    <div class="topbar">
+      <div class="topbar__title" id="section-title">Manage Treks</div>
+      <div class="topbar__actions">
+        <a href="index.html" target="_blank" class="view-site-btn">
+          <i class="fas fa-external-link-alt"></i> View Site
+        </a>
+      </div>
+    </div>
+
+    <div class="page-area">
+      <!-- STATS -->
+      <div class="stats-row" id="stats-row">
+        <div class="stat-card">
+          <div class="stat-card__icon stat-card__icon--orange"><i class="fas fa-mountain"></i></div>
+          <div>
+            <div class="stat-card__num" id="stat-total">–</div>
+            <div class="stat-card__label">Total Treks</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card__icon stat-card__icon--green"><i class="fas fa-check-circle"></i></div>
+          <div>
+            <div class="stat-card__num" id="stat-active">–</div>
+            <div class="stat-card__label">Active</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card__icon stat-card__icon--red"><i class="fas fa-eye-slash"></i></div>
+          <div>
+            <div class="stat-card__num" id="stat-inactive">–</div>
+            <div class="stat-card__label">Hidden</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card__icon stat-card__icon--navy"><i class="fas fa-rupee-sign"></i></div>
+          <div>
+            <div class="stat-card__num" id="stat-avg">–</div>
+            <div class="stat-card__label">Avg Price (₹)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TOOLBAR -->
+      <div class="toolbar">
+        <div class="search-wrap">
+          <i class="fas fa-search"></i>
+          <input type="search" class="search-input" id="search-input" placeholder="Search treks by name, location…" aria-label="Search treks">
+        </div>
+        <select class="filter-select" id="filter-difficulty">
+          <option value="">All Difficulties</option>
+          <option value="easy">Easy</option>
+          <option value="moderate">Moderate</option>
+          <option value="hard">Hard / Expert</option>
+        </select>
+        <select class="filter-select" id="filter-activity">
+          <option value="">All Activities</option>
+          <option value="Trekking">Trekking</option>
+          <option value="Fort Trek">Fort Trek</option>
+          <option value="Night Trek">Night Trek</option>
+          <option value="Camping">Camping</option>
+        </select>
+        <select class="filter-select" id="filter-status">
+          <option value="">All Status</option>
+          <option value="true">Active</option>
+          <option value="false">Hidden</option>
+        </select>
+        <button class="btn-add" id="btn-add-trek">
+          <i class="fas fa-plus"></i> Add Trek
+        </button>
+      </div>
+
+      <!-- TABLE -->
+      <div class="table-card">
+        <div class="spinner" id="spinner"><i class="fas fa-circle-notch"></i></div>
+        <div class="table-wrap" id="table-wrap" style="display:none;">
+          <table aria-label="Treks management table">
+            <thead>
+              <tr>
+                <th></th>
+                <th>Trek</th>
+                <th>Activity</th>
+                <th>Difficulty</th>
+                <th>Duration</th>
+                <th>Price</th>
+                <th>Next Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="treks-tbody"></tbody>
+          </table>
+        </div>
+        <div class="empty-state" id="empty-state" style="display:none;">
+          <i class="fas fa-mountain"></i>
+          <h3>No treks found</h3>
+          <p>Try adjusting your filters or add a new trek above.</p>
+        </div>
+        <div class="pagination" id="pagination"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── ADD / EDIT MODAL ── -->
+<div class="modal-overlay" id="trek-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title-text">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modal-title-text">Add New Trek</div>
+      <button class="modal-close" id="modal-close-btn" aria-label="Close modal"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <form id="trek-form" novalidate>
+        <input type="hidden" id="f-record-id">
+
+        <div class="form-grid">
+          <div class="form-group form-full">
+            <label class="form-label" for="f-title">Trek Title <span class="req">*</span></label>
+            <input type="text" id="f-title" class="form-control" placeholder="e.g. Rajgad Fort Sunrise Trek" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="f-location">Location <span class="req">*</span></label>
+            <input type="text" id="f-location" class="form-control" placeholder="e.g. Nasrapur, Pune" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="f-region">Region <span class="req">*</span></label>
+            <select id="f-region" class="form-control" required>
+              <option value="">Select region…</option>
+              <option value="Pune">Pune</option>
+              <option value="Mumbai">Mumbai</option>
+              <option value="Nashik">Nashik</option>
+              <option value="Satara">Satara</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="f-activity">Activity Type <span class="req">*</span></label>
+            <select id="f-activity" class="form-control" required>
+              <option value="">Select activity…</option>
+              <option value="Trekking">Trekking</option>
+              <option value="Fort Trek">Fort Trek</option>
+              <option value="Night Trek">Night Trek</option>
+              <option value="Camping">Camping</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="f-difficulty">Difficulty <span class="req">*</span></label>
+            <select id="f-difficulty" class="form-control" required>
+              <option value="">Select difficulty…</option>
+              <option value="easy">Easy</option>
+              <option value="moderate">Moderate</option>
+              <option value="hard">Hard / Expert</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="f-duration">Duration <span class="req">*</span></label>
+            <select id="f-duration" class="form-control" required>
+              <option value="">Select duration…</option>
+              <option value="1day">1 Day (Weekend)</option>
+              <option value="2day">2 Days / 1 Night</option>
+              <option value="3day">3+ Days</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="f-duration-label">Duration Label</label>
+            <input type="text" id="f-duration-label" class="form-control" placeholder="e.g. 1 Day or 2 Days 1 Night">
+            <span class="form-hint">Shown on card. Auto-filled if blank.</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="f-altitude">Altitude / Terrain</label>
+            <input type="text" id="f-altitude" class="form-control" placeholder="e.g. 1395m or Canyon">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="f-price">Price (₹) <span class="req">*</span></label>
+            <input type="number" id="f-price" class="form-control" placeholder="e.g. 1499" min="0" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="f-max-group">Max Group Size</label>
+            <input type="number" id="f-max-group" class="form-control" placeholder="e.g. 15" min="1">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="f-next-date">Next Date</label>
+            <input type="text" id="f-next-date" class="form-control" placeholder="e.g. Aug 17, 2025">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="f-badge">Badge Label</label>
+            <input type="text" id="f-badge" class="form-control" placeholder="e.g. Popular, Bestseller">
+          </div>
+
+          <div class="form-group form-full">
+            <label class="form-label" for="f-image">Image URL</label>
+            <input type="url" id="f-image" class="form-control" placeholder="https://images.unsplash.com/…">
+            <span class="form-hint">Use Unsplash or any direct image URL (recommended: w=600&q=75)</span>
+          </div>
+
+          <div class="form-group form-full">
+            <label class="form-label" for="f-description">Short Description</label>
+            <textarea id="f-description" class="form-control" rows="3" placeholder="Describe what makes this trek special…"></textarea>
+          </div>
+
+          <div class="form-group form-full">
+            <label class="form-label" for="f-highlights">Highlights <span class="form-hint">(one per line)</span></label>
+            <textarea id="f-highlights" class="form-control" rows="4" placeholder="Sunrise from Balekilla&#10;Explore fort ruins&#10;Valley views"></textarea>
+          </div>
+
+          <div class="form-group form-full">
+            <label class="form-label" for="f-inclusions">Inclusions <span class="form-hint">(one per line)</span></label>
+            <textarea id="f-inclusions" class="form-control" rows="3" placeholder="Expert trek leader&#10;Breakfast & snacks&#10;First aid kit"></textarea>
+          </div>
+
+          <div class="form-group form-full">
+            <label class="form-label" for="f-exclusions">Exclusions <span class="form-hint">(one per line)</span></label>
+            <textarea id="f-exclusions" class="form-control" rows="3" placeholder="Personal travel insurance&#10;Personal gear"></textarea>
+          </div>
+
+          <div class="form-group form-full">
+            <label class="form-label" for="f-pickup">Pickup Points <span class="form-hint">(one per line)</span></label>
+            <textarea id="f-pickup" class="form-control" rows="3" placeholder="Swargate ST Stand 05:00&#10;Katraj Chowk 05:15"></textarea>
+          </div>
+
+          <div class="form-group">
+            <div class="form-check">
+              <input type="checkbox" id="f-featured">
+              <label for="f-featured">Mark as Featured / Popular</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="form-check">
+              <input type="checkbox" id="f-active" checked>
+              <label for="f-active">Active (visible on website)</label>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" id="modal-cancel-btn">Cancel</button>
+      <button class="btn-save" id="modal-save-btn">
+        <i class="fas fa-save"></i> Save Trek
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRM DELETE -->
+<div class="confirm-overlay" id="confirm-overlay">
+  <div class="confirm-box">
+    <i class="fas fa-trash-alt"></i>
+    <h3>Delete Trek?</h3>
+    <p>This will permanently remove <strong id="confirm-trek-name">this trek</strong> from the website. This cannot be undone.</p>
+    <div class="confirm-btns">
+      <button class="btn-confirm-cancel" id="confirm-cancel">Keep it</button>
+      <button class="btn-confirm-ok" id="confirm-delete-ok">Yes, Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="admin-toast" id="admin-toast"><i class="fas fa-check-circle"></i> <span id="toast-msg"></span></div>
+
+<script>
+(function() {
+  'use strict';
+
+  const TABLE    = 'treks';
+  const API_BASE = `tables/${TABLE}`;
+
+  let allTreks    = [];
+  let filteredTreks = [];
+  let editingId   = null;
+  let deleteId    = null;
+  let currentPage = 1;
+  const PAGE_SIZE = 10;
+
+  // ── DOM refs ──
+  const modal       = document.getElementById('trek-modal');
+  const modalTitle  = document.getElementById('modal-title-text');
+  const saveBtn     = document.getElementById('modal-save-btn');
+  const cancelBtn   = document.getElementById('modal-cancel-btn');
+  const closeBtn    = document.getElementById('modal-close-btn');
+  const tbody       = document.getElementById('treks-tbody');
+  const spinner     = document.getElementById('spinner');
+  const tableWrap   = document.getElementById('table-wrap');
+  const emptyState  = document.getElementById('empty-state');
+  const pagination  = document.getElementById('pagination');
+  const searchInput = document.getElementById('search-input');
+  const filterDiff  = document.getElementById('filter-difficulty');
+  const filterAct   = document.getElementById('filter-activity');
+  const filterStat  = document.getElementById('filter-status');
+  const confirmOver = document.getElementById('confirm-overlay');
+  const confirmName = document.getElementById('confirm-trek-name');
+  const toast       = document.getElementById('admin-toast');
+  const toastMsg    = document.getElementById('toast-msg');
+
+  // ── UTILITY ──
+  function showToast(msg, isError) {
+    toastMsg.textContent = msg;
+    toast.className = 'admin-toast' + (isError ? ' error' : '');
+    toast.querySelector('i').className = isError ? 'fas fa-exclamation-circle' : 'fas fa-check-circle';
+    requestAnimationFrame(() => { requestAnimationFrame(() => { toast.classList.add('show'); }); });
+    setTimeout(() => toast.classList.remove('show'), 3500);
+  }
+
+  function slugify(str) {
+    return str.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  }
+
+  function formatPrice(p) {
+    return '₹' + Number(p).toLocaleString('en-IN');
+  }
+
+  function diffBadge(d) {
+    const map = { easy: 'Easy', moderate: 'Moderate', hard: 'Challenging' };
+    return `<span class="badge badge--${d}">${map[d] || d}</span>`;
+  }
+
+  function arrayToText(arr) {
+    if (!arr || !arr.length) return '';
+    return arr.join('\n');
+  }
+
+  // ── LOAD TREKS ──
+  async function loadTreks() {
+    spinner.classList.add('show');
+    tableWrap.style.display = 'none';
+    emptyState.style.display = 'none';
+
+    try {
+      const res  = await fetch(`${API_BASE}?limit=200&sort=created_at`);
+      const data = await res.json();
+      allTreks   = data.data || [];
+      applyFilter();
+      updateStats();
+    } catch (e) {
+      showToast('Failed to load treks. Check your connection.', true);
+    } finally {
+      spinner.classList.remove('show');
+    }
+  }
+
+  function updateStats() {
+    const active   = allTreks.filter(t => t.active !== false).length;
+    const inactive = allTreks.length - active;
+    const prices   = allTreks.filter(t => t.price).map(t => Number(t.price));
+    const avg      = prices.length ? Math.round(prices.reduce((a,b) => a+b, 0) / prices.length) : 0;
+
+    document.getElementById('stat-total').textContent    = allTreks.length;
+    document.getElementById('stat-active').textContent   = active;
+    document.getElementById('stat-inactive').textContent = inactive;
+    document.getElementById('stat-avg').textContent      = avg ? avg.toLocaleString('en-IN') : '–';
+  }
+
+  function applyFilter() {
+    const q    = searchInput.value.trim().toLowerCase();
+    const diff = filterDiff.value;
+    const act  = filterAct.value;
+    const stat = filterStat.value;
+
+    filteredTreks = allTreks.filter(t => {
+      const matchQ    = !q || (t.title || '').toLowerCase().includes(q) || (t.location || '').toLowerCase().includes(q);
+      const matchDiff = !diff || t.difficulty === diff;
+      const matchAct  = !act  || t.activity === act;
+      const matchStat = stat === '' || String(t.active !== false) === stat;
+      return matchQ && matchDiff && matchAct && matchStat;
+    });
+
+    currentPage = 1;
+    renderTable();
+  }
+
+  function renderTable() {
+    tbody.innerHTML = '';
+    const total = filteredTreks.length;
+    const start = (currentPage - 1) * PAGE_SIZE;
+    const slice = filteredTreks.slice(start, start + PAGE_SIZE);
+
+    if (!total) {
+      tableWrap.style.display = 'none';
+      emptyState.style.display = 'block';
+      pagination.innerHTML = '';
+      return;
+    }
+
+    tableWrap.style.display = 'block';
+    emptyState.style.display = 'none';
+
+    slice.forEach(trek => {
+      const isActive = trek.active !== false;
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>
+          ${trek.image_url ? `<img src="${trek.image_url}" alt="" class="trek-thumb">` : '<div style="width:56px;height:40px;background:var(--gray-200);border-radius:6px;"></div>'}
+        </td>
+        <td class="trek-title-cell">
+          <div class="trek-name">${trek.title || '–'}</div>
+          <div class="trek-location"><i class="fas fa-map-marker-alt" style="color:var(--orange);font-size:.7rem;"></i> ${trek.location || '–'}</div>
+        </td>
+        <td>${trek.activity || '–'}</td>
+        <td>${trek.difficulty ? diffBadge(trek.difficulty) : '–'}</td>
+        <td>${trek.duration_label || trek.duration || '–'}</td>
+        <td class="price-cell">${trek.price ? formatPrice(trek.price) : '–'}</td>
+        <td style="white-space:nowrap;">${trek.next_date || '–'}</td>
+        <td><span class="badge badge--${isActive ? 'active' : 'inactive'}">${isActive ? '● Active' : '○ Hidden'}</span></td>
+        <td>
+          <div class="action-btns">
+            <button class="btn-icon btn-icon--edit" data-id="${trek.id}" title="Edit trek" aria-label="Edit ${trek.title}">
+              <i class="fas fa-pen"></i>
+            </button>
+            <button class="btn-icon btn-icon--toggle" data-id="${trek.id}" data-active="${isActive}" title="${isActive ? 'Hide' : 'Show'} trek" aria-label="${isActive ? 'Hide' : 'Show'} ${trek.title}">
+              <i class="fas fa-${isActive ? 'eye-slash' : 'eye'}"></i>
+            </button>
+            <button class="btn-icon btn-icon--del" data-id="${trek.id}" data-name="${trek.title}" title="Delete trek" aria-label="Delete ${trek.title}">
+              <i class="fas fa-trash"></i>
+            </button>
+          </div>
+        </td>`;
+      tbody.appendChild(tr);
+    });
+
+    renderPagination(total);
+
+    // Action bindings
+    tbody.querySelectorAll('.btn-icon--edit').forEach(btn => {
+      btn.addEventListener('click', () => openEditModal(btn.dataset.id));
+    });
+    tbody.querySelectorAll('.btn-icon--toggle').forEach(btn => {
+      btn.addEventListener('click', () => toggleActive(btn.dataset.id, btn.dataset.active === 'true'));
+    });
+    tbody.querySelectorAll('.btn-icon--del').forEach(btn => {
+      btn.addEventListener('click', () => confirmDeleteTrek(btn.dataset.id, btn.dataset.name));
+    });
+  }
+
+  function renderPagination(total) {
+    const pages = Math.ceil(total / PAGE_SIZE);
+    const start = (currentPage - 1) * PAGE_SIZE + 1;
+    const end   = Math.min(currentPage * PAGE_SIZE, total);
+
+    if (pages <= 1) { pagination.innerHTML = `<span class="pagination__info">Showing ${total} trek${total !== 1 ? 's' : ''}</span>`; return; }
+
+    let html = `<span class="pagination__info">Showing ${start}–${end} of ${total}</span><div class="pagination__btns">`;
+    for (let i = 1; i <= pages; i++) {
+      html += `<button class="pagination__btn${i === currentPage ? ' active' : ''}" data-page="${i}">${i}</button>`;
+    }
+    html += '</div>';
+    pagination.innerHTML = html;
+    pagination.querySelectorAll('.pagination__btn').forEach(btn => {
+      btn.addEventListener('click', () => { currentPage = parseInt(btn.dataset.page); renderTable(); });
+    });
+  }
+
+  // ── MODAL HELPERS ──
+  function getFormData() {
+    const title         = document.getElementById('f-title').value.trim();
+    const durationLabel = document.getElementById('f-duration-label').value.trim();
+    const durMap        = { '1day': '1 Day', '2day': '2 Days', '3day': '3+ Days' };
+    const dur           = document.getElementById('f-duration').value;
+
+    return {
+      title:          title,
+      slug:           slugify(title),
+      location:       document.getElementById('f-location').value.trim(),
+      region:         document.getElementById('f-region').value,
+      activity:       document.getElementById('f-activity').value,
+      difficulty:     document.getElementById('f-difficulty').value,
+      duration:       dur,
+      duration_label: durationLabel || (durMap[dur] || dur),
+      altitude:       document.getElementById('f-altitude').value.trim(),
+      price:          parseInt(document.getElementById('f-price').value, 10) || 0,
+      max_group:      parseInt(document.getElementById('f-max-group').value, 10) || 0,
+      next_date:      document.getElementById('f-next-date').value.trim(),
+      badge_label:    document.getElementById('f-badge').value.trim(),
+      image_url:      document.getElementById('f-image').value.trim(),
+      description:    document.getElementById('f-description').value.trim(),
+      highlights:     document.getElementById('f-highlights').value.split('\n').map(s => s.trim()).filter(Boolean),
+      inclusions:     document.getElementById('f-inclusions').value.split('\n').map(s => s.trim()).filter(Boolean),
+      exclusions:     document.getElementById('f-exclusions').value.split('\n').map(s => s.trim()).filter(Boolean),
+      pickup_points:  document.getElementById('f-pickup').value.split('\n').map(s => s.trim()).filter(Boolean),
+      featured:       document.getElementById('f-featured').checked,
+      active:         document.getElementById('f-active').checked,
+    };
+  }
+
+  function fillForm(trek) {
+    document.getElementById('f-record-id').value = trek.id || '';
+    document.getElementById('f-title').value          = trek.title || '';
+    document.getElementById('f-location').value       = trek.location || '';
+    document.getElementById('f-region').value         = trek.region || '';
+    document.getElementById('f-activity').value       = trek.activity || '';
+    document.getElementById('f-difficulty').value     = trek.difficulty || '';
+    document.getElementById('f-duration').value       = trek.duration || '';
+    document.getElementById('f-duration-label').value = trek.duration_label || '';
+    document.getElementById('f-altitude').value       = trek.altitude || '';
+    document.getElementById('f-price').value          = trek.price || '';
+    document.getElementById('f-max-group').value      = trek.max_group || '';
+    document.getElementById('f-next-date').value      = trek.next_date || '';
+    document.getElementById('f-badge').value          = trek.badge_label || '';
+    document.getElementById('f-image').value          = trek.image_url || '';
+    document.getElementById('f-description').value   = trek.description || '';
+    document.getElementById('f-highlights').value    = arrayToText(trek.highlights);
+    document.getElementById('f-inclusions').value    = arrayToText(trek.inclusions);
+    document.getElementById('f-exclusions').value    = arrayToText(trek.exclusions);
+    document.getElementById('f-pickup').value        = arrayToText(trek.pickup_points);
+    document.getElementById('f-featured').checked   = !!trek.featured;
+    document.getElementById('f-active').checked     = trek.active !== false;
+  }
+
+  function clearForm() {
+    document.getElementById('trek-form').reset();
+    document.getElementById('f-record-id').value = '';
+    document.getElementById('f-active').checked  = true;
+  }
+
+  function openAddModal() {
+    editingId = null;
+    modalTitle.textContent = 'Add New Trek';
+    saveBtn.innerHTML = '<i class="fas fa-plus"></i> Add Trek';
+    clearForm();
+    modal.classList.add('open');
+    document.getElementById('f-title').focus();
+  }
+
+  function openEditModal(id) {
+    const trek = allTreks.find(t => t.id === id);
+    if (!trek) return;
+    editingId = id;
+    modalTitle.textContent = 'Edit Trek';
+    saveBtn.innerHTML = '<i class="fas fa-save"></i> Save Changes';
+    fillForm(trek);
+    modal.classList.add('open');
+    document.getElementById('f-title').focus();
+  }
+
+  function closeModal() {
+    modal.classList.remove('open');
+    editingId = null;
+  }
+
+  // ── SAVE ──
+  async function saveTrek() {
+    const data = getFormData();
+
+    // Basic validation
+    if (!data.title)      { showToast('Please enter a trek title.', true); return; }
+    if (!data.location)   { showToast('Please enter a location.', true); return; }
+    if (!data.difficulty) { showToast('Please select a difficulty.', true); return; }
+    if (!data.activity)   { showToast('Please select an activity type.', true); return; }
+    if (!data.duration)   { showToast('Please select a duration.', true); return; }
+    if (!data.price)      { showToast('Please enter a price.', true); return; }
+
+    saveBtn.disabled = true;
+    saveBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving…';
+
+    try {
+      let res;
+      if (editingId) {
+        res = await fetch(`${API_BASE}/${editingId}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+      } else {
+        res = await fetch(API_BASE, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+      }
+
+      if (!res.ok) throw new Error('API error ' + res.status);
+
+      closeModal();
+      showToast(editingId ? 'Trek updated successfully!' : 'New trek added successfully!');
+      await loadTreks();
+    } catch(e) {
+      showToast('Failed to save trek. Please try again.', true);
+    } finally {
+      saveBtn.disabled = false;
+      saveBtn.innerHTML = editingId ? '<i class="fas fa-save"></i> Save Changes' : '<i class="fas fa-plus"></i> Add Trek';
+    }
+  }
+
+  // ── TOGGLE ACTIVE ──
+  async function toggleActive(id, currentlyActive) {
+    try {
+      const res = await fetch(`${API_BASE}/${id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ active: !currentlyActive })
+      });
+      if (!res.ok) throw new Error();
+      showToast(currentlyActive ? 'Trek hidden from website.' : 'Trek is now visible on website.');
+      await loadTreks();
+    } catch(e) {
+      showToast('Failed to update status.', true);
+    }
+  }
+
+  // ── DELETE ──
+  function confirmDeleteTrek(id, name) {
+    deleteId = id;
+    confirmName.textContent = name || 'this trek';
+    confirmOver.classList.add('open');
+  }
+
+  async function deleteTrek() {
+    if (!deleteId) return;
+    document.getElementById('confirm-delete-ok').disabled = true;
+    try {
+      const res = await fetch(`${API_BASE}/${deleteId}`, { method: 'DELETE' });
+      if (!res.ok && res.status !== 204) throw new Error();
+      confirmOver.classList.remove('open');
+      deleteId = null;
+      showToast('Trek deleted successfully.');
+      await loadTreks();
+    } catch(e) {
+      showToast('Failed to delete trek.', true);
+    } finally {
+      document.getElementById('confirm-delete-ok').disabled = false;
+    }
+  }
+
+  // ── EVENT BINDINGS ──
+  document.getElementById('btn-add-trek').addEventListener('click', openAddModal);
+  saveBtn.addEventListener('click', saveTrek);
+  cancelBtn.addEventListener('click', closeModal);
+  closeBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      closeModal();
+      confirmOver.classList.remove('open');
+    }
+  });
+
+  document.getElementById('confirm-cancel').addEventListener('click', () => { confirmOver.classList.remove('open'); deleteId = null; });
+  document.getElementById('confirm-delete-ok').addEventListener('click', deleteTrek);
+
+  searchInput.addEventListener('input', applyFilter);
+  filterDiff.addEventListener('change', applyFilter);
+  filterAct.addEventListener('change', applyFilter);
+  filterStat.addEventListener('change', applyFilter);
+
+  // ── INIT ──
+  loadTreks();
+
+})();
+</script>
+</body>
+</html>

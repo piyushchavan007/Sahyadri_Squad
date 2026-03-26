@@ -1,0 +1,256 @@
+/* =========================================
+   SAHYADRI SQUAD - Gallery Page CSS
+   ========================================= */
+
+.gallery-page {
+  background: var(--offwhite);
+}
+
+/* ==================
+   FILTER TABS
+   ================== */
+.gallery-tabs {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.5rem;
+  padding: 0.5rem;
+  background: var(--white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--gray-200);
+}
+
+.gallery-tab {
+  padding: 0.65rem 1.25rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-body);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+  font-family: var(--font-body);
+}
+
+.gallery-tab:hover {
+  background: var(--offwhite);
+  color: var(--orange);
+}
+
+.gallery-tab.active {
+  background: var(--orange);
+  color: var(--white);
+}
+
+.gallery-tab i {
+  font-size: 0.85rem;
+}
+
+/* ==================
+   GALLERY GRID (MASONRY-LIKE)
+   ================== */
+.gallery-grid {
+  columns: 4;
+  column-gap: 1rem;
+}
+
+.gallery-item {
+  break-inside: avoid;
+  margin-bottom: 1rem;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  background: var(--gray-200);
+}
+
+.gallery-item a {
+  display: block;
+  position: relative;
+  overflow: hidden;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.05);
+}
+
+.gallery-item__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(15,36,55,0.8) 0%, rgba(15,36,55,0.2) 60%, transparent 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 1.25rem;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.gallery-item:hover .gallery-item__overlay {
+  opacity: 1;
+}
+
+.gallery-item__overlay i {
+  font-size: 1.5rem;
+  color: white;
+  margin-bottom: 0.5rem;
+}
+
+.gallery-item__overlay span {
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.9);
+  font-weight: 500;
+  text-align: center;
+  line-height: 1.3;
+}
+
+/* ==================
+   INSTAGRAM CTA
+   ================== */
+.instagram-cta {
+  margin-top: 4rem;
+  padding: 2.5rem;
+  background: linear-gradient(135deg, rgba(225, 48, 108, 0.08), rgba(255, 120, 70, 0.08));
+  border: 1px solid rgba(225, 48, 108, 0.2);
+  border-radius: var(--radius-lg);
+}
+
+.instagram-cta__inner {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.instagram-cta__icon {
+  font-size: 3rem;
+  background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  flex-shrink: 0;
+}
+
+.instagram-cta__text {
+  flex: 1;
+  min-width: 200px;
+}
+
+.instagram-cta__text h3 {
+  font-size: 1.15rem;
+  color: var(--navy);
+  margin-bottom: 0.3rem;
+}
+
+.instagram-cta__text p {
+  font-size: 0.88rem;
+  color: var(--text-light);
+  margin: 0;
+}
+
+/* CTA Banner */
+.cta-banner {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Lightbox shared styles */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 15, 25, 0.97);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+.lightbox.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.lightbox__content {
+  max-width: 90vw;
+  max-height: 85vh;
+  text-align: center;
+}
+
+.lightbox__img {
+  max-width: 100%;
+  max-height: 80vh;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 16px 60px rgba(0,0,0,0.5);
+}
+
+.lightbox__caption {
+  color: rgba(255,255,255,0.7);
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+
+.lightbox__close,
+.lightbox__prev,
+.lightbox__next {
+  position: absolute;
+  background: rgba(255,255,255,0.1);
+  border: none;
+  color: white;
+  cursor: pointer;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(8px);
+}
+
+.lightbox__close:hover,
+.lightbox__prev:hover,
+.lightbox__next:hover {
+  background: var(--orange);
+}
+
+.lightbox__close { top: 1.5rem; right: 1.5rem; }
+.lightbox__prev { left: 1.5rem; top: 50%; transform: translateY(-50%); }
+.lightbox__next { right: 1.5rem; top: 50%; transform: translateY(-50%); }
+
+/* ==================
+   RESPONSIVE
+   ================== */
+@media (max-width: 1200px) {
+  .gallery-grid { columns: 3; }
+}
+
+@media (max-width: 768px) {
+  .gallery-grid { columns: 2; }
+  .gallery-tabs { gap: 0.4rem; }
+  .gallery-tab { padding: 0.55rem 0.9rem; font-size: 0.82rem; }
+  .instagram-cta__inner { flex-direction: column; text-align: center; }
+  .instagram-cta__icon { font-size: 2.5rem; }
+}
+
+@media (max-width: 480px) {
+  .gallery-grid { columns: 1; }
+}
